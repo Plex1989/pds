@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Precision Dance Studio | Coreografías y Shows para Eventos</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -14,47 +14,48 @@
       --bg-main: #09090d;
       --bg-card: #12121a;
       --gold: #e5b963;
-      --gold-glow: rgba(229, 185, 99, 0.35);
-      --purple-glow: rgba(139, 92, 246, 0.28);
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-    body {
+    html, body {
       background-color: var(--bg-main);
       color: #f4f4f6;
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
+      width: 100%;
     }
 
     .font-serif-display {
       font-family: 'Playfair Display', serif;
     }
 
-    /* EFECTO BACKLIGHT TIPO REFERENCIA */
+    /* EFECTO BACKLIGHT EN LOGOTIPO */
     .backlight-logo-wrap {
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
     .backlight-logo-wrap::before {
       content: "";
       position: absolute;
-      inset: -12px;
+      inset: -10px;
       border-radius: 9999px;
-      background: radial-gradient(circle, rgba(229,185,99,0.55) 0%, rgba(168,85,247,0.35) 45%, transparent 72%);
-      filter: blur(18px);
-      opacity: 0.75;
+      background: radial-gradient(circle, rgba(229,185,99,0.58) 0%, rgba(168,85,247,0.38) 45%, transparent 72%);
+      filter: blur(16px);
+      opacity: 0.8;
       transition: all 0.35s ease;
       z-index: 0;
       pointer-events: none;
     }
-    .backlight-logo-wrap:hover::before {
-      inset: -20px;
+    .backlight-logo-wrap:hover::before,
+    .backlight-logo-wrap:active::before {
+      inset: -18px;
       opacity: 1;
       filter: blur(22px);
-      background: radial-gradient(circle, rgba(229,185,99,0.85) 0%, rgba(168,85,247,0.55) 50%, transparent 75%);
+      background: radial-gradient(circle, rgba(229,185,99,0.88) 0%, rgba(168,85,247,0.58) 50%, transparent 75%);
     }
     .logo-blend {
       position: relative;
@@ -66,15 +67,15 @@
       transform: scale(1.04);
     }
 
-    /* Tarjetas con Backlight al pasar el cursor */
+    /* Tarjetas con Backlight */
     .glow-card {
       position: relative;
-      background: linear-gradient(180deg, rgba(22, 22, 32, 0.95) 0%, rgba(13, 13, 19, 0.98) 100%);
+      background: linear-gradient(180deg, rgba(22, 22, 32, 0.96) 0%, rgba(13, 13, 19, 0.99) 100%);
       border: 1px solid rgba(255, 255, 255, 0.08);
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.35s ease;
     }
     .glow-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       border-color: rgba(229, 185, 99, 0.5);
       box-shadow: 0 0 32px -4px rgba(229, 185, 99, 0.28), 0 0 60px -15px rgba(139, 92, 246, 0.25);
     }
@@ -83,33 +84,37 @@
       box-shadow: 0 0 28px -6px rgba(229, 185, 99, 0.22);
     }
 
-    ::-webkit-scrollbar { width: 8px; }
+    /* Ocultar barra de scroll horizontal en filtros móviles */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #09090d; }
     ::-webkit-scrollbar-thumb { background: #272736; border-radius: 4px; }
     ::-webkit-scrollbar-thumb:hover { background: #e5b963; }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-400/30 selection:text-amber-200">
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-200 pb-20 lg:pb-0">
 
-  <!-- ==================== NAVBAR ==================== -->
-  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#09090d]/85 border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <a href="#inicio" class="flex items-center gap-3 group">
+  <!-- ==================== NAVBAR OPTIMIZADO PARA CELULAR ==================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#09090d]/90 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+      <a href="#inicio" class="flex items-center gap-2.5 min-w-0">
         <div class="backlight-logo-wrap">
-          <img src="./logo.jpg" alt="Precision Dance Studio Logo"
-               onerror="this.style.display='none'; document.getElementById('logo-fallback-nav').style.display='flex';"
-               class="logo-blend h-11 w-11 sm:h-12 sm:w-12 object-contain rounded-lg" />
+          <img src="./logo.jpeg" alt="Precision Dance Studio Logo"
+               onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./logo.jpg';}else{this.style.display='none';document.getElementById('logo-fallback-nav').style.display='flex';}"
+               class="logo-blend h-10 w-10 sm:h-12 sm:w-12 object-contain rounded-lg" />
           <div id="logo-fallback-nav" style="display:none;"
-               class="relative z-10 h-11 w-11 rounded-lg bg-amber-400/15 border border-amber-400/50 items-center justify-center font-serif-display font-bold text-amber-300 text-lg">
+               class="relative z-10 h-10 w-10 sm:h-12 sm:w-12 rounded-lg bg-amber-400/15 border border-amber-400/50 items-center justify-center font-serif-display font-bold text-amber-300 text-base sm:text-lg">
             PDSA
           </div>
         </div>
-        <div>
-          <span class="block font-serif-display text-base sm:text-lg font-bold tracking-wide text-white leading-tight">
+        <div class="min-w-0">
+          <span class="block font-serif-display text-sm sm:text-lg font-bold tracking-wide text-white truncate">
             Precision Dance Studio
           </span>
-          <span class="block text-[11px] uppercase tracking-[0.2em] text-amber-400/90">
-            Xalapa • Coreografías & Shows
+          <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.2em] text-amber-400/90 truncate">
+            Xalapa • Coreografías
           </span>
         </div>
       </a>
@@ -120,13 +125,13 @@
         <a href="#cotizador" class="hover:text-amber-300 transition">Cotizador</a>
       </nav>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button onclick="irACotizador('xv')"
-                class="px-4 py-2 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-zinc-950 font-semibold text-xs sm:text-sm hover:brightness-110 transition shadow-lg shadow-amber-500/20">
-          Cotizar Evento
+                class="px-3.5 sm:px-4 py-2 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-zinc-950 font-bold text-xs sm:text-sm hover:brightness-110 active:scale-95 transition shadow-lg shadow-amber-500/20">
+          Cotizar
         </button>
         <button onclick="abrirAdmin()" title="Acceso Administrador"
-                class="p-2 rounded-full border border-white/10 bg-white/5 text-zinc-400 hover:text-amber-300 hover:border-amber-400/40 transition">
+                class="p-2 rounded-full border border-white/10 bg-white/5 text-zinc-400 hover:text-amber-300 hover:border-amber-400/40 active:scale-95 transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
           </svg>
@@ -136,16 +141,16 @@
   </header>
 
   <!-- ==================== HERO SECTION ==================== -->
-  <section id="inicio" class="relative pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 overflow-hidden">
-    <div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[540px] h-[340px] bg-amber-500/10 rounded-full blur-[120px]"></div>
+  <section id="inicio" class="relative pt-8 pb-12 sm:pt-16 sm:pb-20 px-4 overflow-hidden">
+    <div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[360px] sm:w-[540px] h-[280px] sm:h-[340px] bg-amber-500/10 rounded-full blur-[100px]"></div>
 
     <div class="max-w-5xl mx-auto text-center relative z-10">
       <!-- Logo Protagonista con Backlight -->
-      <div class="mb-6 flex justify-center">
+      <div class="mb-5 sm:mb-6 flex justify-center">
         <div class="backlight-logo-wrap p-2">
-          <img src="./logo.jpg" alt="Precision Dance Studio"
-               onerror="this.style.display='none'; document.getElementById('logo-fallback-hero').style.display='flex';"
-               class="logo-blend h-28 sm:h-36 w-auto object-contain rounded-2xl" />
+          <img src="./logo.jpeg" alt="Precision Dance Studio"
+               onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./logo.jpg';}else{this.style.display='none';document.getElementById('logo-fallback-hero').style.display='flex';}"
+               class="logo-blend h-28 sm:h-36 md:h-40 w-auto object-contain rounded-2xl" />
           <div id="logo-fallback-hero" style="display:none;"
                class="relative z-10 px-6 py-4 rounded-2xl bg-zinc-900/90 border border-amber-400/40 items-center justify-center font-serif-display text-3xl font-bold text-amber-300 tracking-widest">
             PDSA
@@ -153,22 +158,22 @@
         </div>
       </div>
 
-      <span class="inline-block px-3.5 py-1 rounded-full text-xs font-medium tracking-wider uppercase bg-amber-400/10 text-amber-300 border border-amber-400/25 mb-4">
+      <span class="inline-block px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium tracking-wider uppercase bg-amber-400/10 text-amber-300 border border-amber-400/25 mb-3.5">
         XV Años • Bodas • Escuelas y Grupos
       </span>
 
-      <h1 class="font-serif-display text-3xl sm:text-5xl md:text-6xl font-bold text-white leading-tight max-w-3xl mx-auto">
+      <h1 class="font-serif-display text-[28px] sm:text-5xl md:text-6xl font-bold text-white leading-[1.18] max-w-3xl mx-auto">
         Haz que tu baile sea el momento <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200">más inolvidable</span> de la noche
       </h1>
 
-      <p class="mt-4 text-zinc-300 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed">
+      <p class="mt-3.5 sm:mt-4 text-zinc-300 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed">
         Montaje coreográfico profesional desde cero, bailarines de apoyo, edición musical y efectos especiales en escena. No necesitas experiencia previa.
       </p>
 
-      <!-- Botones directos sin scroll lento -->
-      <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+      <!-- Botones principales -->
+      <div class="mt-6 sm:mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
         <button onclick="irACotizador('xv')"
-                class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-zinc-950 font-bold text-sm sm:text-base hover:brightness-110 transition shadow-xl shadow-amber-500/20">
+                class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-zinc-950 font-bold text-sm sm:text-base hover:brightness-110 active:scale-98 transition shadow-xl shadow-amber-500/20">
           Armar mi Cotización al Instante
         </button>
         <a href="#servicios"
@@ -177,10 +182,10 @@
         </a>
       </div>
 
-      <!-- BARRA DE BENEFICIOS RESPONSIVA -->
-      <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-4xl mx-auto text-left">
+      <!-- TARJETAS DE BENEFICIOS (100% RESPONSIVAS EN CELULAR) -->
+      <div class="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-4xl mx-auto text-left">
         <div class="glow-card rounded-2xl p-4 flex items-center gap-3.5">
-          <div class="h-10 w-10 shrink-0 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300 font-bold text-sm">
+          <div class="h-10 w-10 shrink-0 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300 font-bold text-xs sm:text-sm">
             100%
           </div>
           <div class="min-w-0">
@@ -202,7 +207,7 @@
         </div>
 
         <div class="glow-card rounded-2xl p-4 flex items-center gap-3.5">
-          <div class="h-10 w-10 shrink-0 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300 font-bold text-sm">
+          <div class="h-10 w-10 shrink-0 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300 font-bold text-xs sm:text-sm">
             FX
           </div>
           <div class="min-w-0">
@@ -215,44 +220,44 @@
   </section>
 
   <!-- ==================== SECCIÓN DE SERVICIOS Y PAQUETES ==================== -->
-  <section id="servicios" class="py-14 px-4 border-t border-white/10 bg-[#0c0c12]">
+  <section id="servicios" class="py-12 sm:py-14 px-4 border-t border-white/10 bg-[#0c0c12]">
     <div class="max-w-6xl mx-auto">
       <div class="text-center max-w-2xl mx-auto">
-        <span class="text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">Transparencia Total</span>
-        <h2 class="font-serif-display text-2xl sm:text-4xl font-bold text-white mt-2">
+        <span class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">Transparencia Total</span>
+        <h2 class="font-serif-display text-2xl sm:text-4xl font-bold text-white mt-1.5">
           Elige tu tipo de evento
         </h2>
-        <p class="text-zinc-400 text-sm sm:text-base mt-2">
+        <p class="text-zinc-400 text-xs sm:text-base mt-2 leading-relaxed">
           Cada contratación especifica claramente las sesiones de ensayo incluidas para que llegues con total seguridad a tu presentación.
         </p>
       </div>
 
-      <!-- Pestañas de categorías -->
-      <div class="mt-8 flex flex-wrap justify-center gap-2 sm:gap-3">
+      <!-- Pestañas de categorías (Grid 3 columnas en móvil para toque fácil) -->
+      <div class="mt-7 grid grid-cols-3 sm:flex sm:justify-center gap-2 sm:gap-3 max-w-md sm:max-w-none mx-auto">
         <button onclick="cambiarTab('xv')" id="tab-btn-xv"
-                class="tab-btn px-5 py-2.5 rounded-full text-sm font-semibold transition bg-amber-400 text-zinc-950 shadow-lg shadow-amber-500/20">
+                class="tab-btn py-2.5 px-2 sm:px-6 rounded-full text-xs sm:text-sm font-semibold transition bg-amber-400 text-zinc-950 shadow-lg shadow-amber-500/20">
           XV Años
         </button>
         <button onclick="cambiarTab('boda')" id="tab-btn-boda"
-                class="tab-btn px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white/5 text-zinc-300 border border-white/10 hover:border-amber-400/40">
+                class="tab-btn py-2.5 px-2 sm:px-6 rounded-full text-xs sm:text-sm font-semibold transition bg-white/5 text-zinc-300 border border-white/10 hover:border-amber-400/40">
           Bodas
         </button>
         <button onclick="cambiarTab('escolar')" id="tab-btn-escolar"
-                class="tab-btn px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white/5 text-zinc-300 border border-white/10 hover:border-amber-400/40">
-          Escuelas y Grupos
+                class="tab-btn py-2.5 px-2 sm:px-6 rounded-full text-xs sm:text-sm font-semibold transition bg-white/5 text-zinc-300 border border-white/10 hover:border-amber-400/40">
+          Escuelas
         </button>
       </div>
 
       <!-- Contenedor dinámico de tarjetas -->
-      <div id="contenedor-servicios" class="mt-10"></div>
+      <div id="contenedor-servicios" class="mt-8 sm:mt-10"></div>
 
       <!-- Nota aclaratoria sobre ensayos -->
-      <div class="mt-8 rounded-2xl bg-white/[0.03] border border-white/10 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="mt-8 rounded-2xl bg-white/[0.03] border border-white/10 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div class="flex items-start gap-3">
-          <span class="text-amber-400 text-lg mt-0.5">✦</span>
+          <span class="text-amber-400 text-base mt-0.5">✦</span>
           <div>
             <h4 class="text-sm font-semibold text-white">Modalidad de Ensayos Flexible</h4>
-            <p id="texto-nota-estudio" class="text-xs sm:text-sm text-zinc-400 mt-0.5">
+            <p id="texto-nota-estudio" class="text-xs sm:text-sm text-zinc-400 mt-0.5 leading-relaxed">
               Ensayos a domicilio o en salón sin costo extra. Renta de estudio climatizado disponible.
             </p>
           </div>
@@ -265,85 +270,87 @@
   </section>
 
   <!-- ==================== GALERÍA REAL DE FOTOS Y VIDEOS ==================== -->
-  <section id="galeria" class="py-14 px-4 border-t border-white/10">
+  <section id="galeria" class="py-12 sm:py-14 px-4 border-t border-white/10">
     <div class="max-w-6xl mx-auto">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
         <div>
-          <span class="text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">Evidencia en Pista</span>
+          <span class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">Evidencia en Pista</span>
           <h2 class="font-serif-display text-2xl sm:text-4xl font-bold text-white mt-1">
             Lo que logran nuestros alumnos
           </h2>
-          <p class="text-zinc-400 text-sm mt-1">
+          <p class="text-zinc-400 text-xs sm:text-sm mt-1">
             Fotografías, coreografías y shows reales en escena montados por nuestro equipo.
           </p>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button onclick="filtrarGaleria('Todas')" class="gal-filter px-3.5 py-1.5 rounded-full text-xs font-medium bg-amber-400 text-zinc-950">Todas</button>
-          <button onclick="filtrarGaleria('XV Años')" class="gal-filter px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-zinc-300 border border-white/10">XV Años</button>
-          <button onclick="filtrarGaleria('Bodas')" class="gal-filter px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-zinc-300 border border-white/10">Bodas</button>
-          <button onclick="filtrarGaleria('Escuelas')" class="gal-filter px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-zinc-300 border border-white/10">Escuelas</button>
-          <button onclick="filtrarGaleria('Videos')" id="btn-filtro-videos" class="hidden gal-filter px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-zinc-300 border border-white/10">Videos</button>
+
+        <!-- Filtros deslizables en móvil -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="filtrarGaleria('Todas')" class="gal-filter shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-amber-400 text-zinc-950">Todas</button>
+          <button onclick="filtrarGaleria('XV Años')" class="gal-filter shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-zinc-300 border border-white/10">XV Años</button>
+          <button onclick="filtrarGaleria('Bodas')" class="gal-filter shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-zinc-300 border border-white/10">Bodas</button>
+          <button onclick="filtrarGaleria('Escuelas')" class="gal-filter shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-zinc-300 border border-white/10">Escuelas</button>
+          <button onclick="filtrarGaleria('Videos')" id="btn-filtro-videos" class="hidden gal-filter shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-zinc-300 border border-white/10">Videos</button>
         </div>
       </div>
 
-      <!-- Contenedor de Videos de YouTube (solo se muestra cuando hay videos agregados) -->
-      <div id="bloque-videos-youtube" class="hidden mb-8">
-        <div id="grid-videos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <!-- Contenedor de Videos de YouTube -->
+      <div id="bloque-videos-youtube" class="hidden mb-6">
+        <div id="grid-videos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
       </div>
 
       <!-- Contenedor de Fotografías -->
-      <div id="grid-galeria" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="grid-galeria" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
     </div>
   </section>
 
   <!-- ==================== COTIZADOR INTERACTIVO DIRECTO ==================== -->
-  <section id="cotizador" class="py-14 px-4 border-t border-white/10 bg-[#0c0c12]">
+  <section id="cotizador" class="py-12 sm:py-14 px-4 border-t border-white/10 bg-[#0c0c12]">
     <div class="max-w-5xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">Presupuesto Personalizado</span>
-        <h2 class="font-serif-display text-2xl sm:text-4xl font-bold text-white mt-2">
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+        <span class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">Presupuesto Personalizado</span>
+        <h2 class="font-serif-display text-2xl sm:text-4xl font-bold text-white mt-1.5">
           Arma tu cotización y envíala por WhatsApp
         </h2>
-        <p class="text-zinc-400 text-sm mt-2">
+        <p class="text-zinc-400 text-xs sm:text-sm mt-2">
           Selecciona lo que necesitas, agrega los datos de tu evento y recibe atención inmediata.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
         <!-- Panel izquierdo: Configuración -->
-        <div class="lg:col-span-7 glow-card rounded-3xl p-5 sm:p-7 space-y-6">
+        <div class="lg:col-span-7 glow-card rounded-3xl p-4 sm:p-7 space-y-5 sm:space-y-6">
           <div>
-            <label class="block text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-2">1. Tipo de Evento</label>
+            <label class="block text-[11px] uppercase tracking-wider text-zinc-400 font-semibold mb-2">1. Tipo de Evento</label>
             <div class="grid grid-cols-3 gap-2">
               <button type="button" onclick="setCotizadorTipo('xv')" id="cot-tipo-xv"
-                      class="cot-tipo-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 text-zinc-950">
+                      class="cot-tipo-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 text-zinc-950">
                 XV Años
               </button>
               <button type="button" onclick="setCotizadorTipo('boda')" id="cot-tipo-boda"
-                      class="cot-tipo-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-zinc-300 border border-white/10">
+                      class="cot-tipo-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-zinc-300 border border-white/10">
                 Boda
               </button>
               <button type="button" onclick="setCotizadorTipo('escolar')" id="cot-tipo-escolar"
-                      class="cot-tipo-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-zinc-300 border border-white/10">
-                Escolar / Grupo
+                      class="cot-tipo-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-zinc-300 border border-white/10">
+                Escolar
               </button>
             </div>
           </div>
 
-          <div id="cotizador-opciones" class="space-y-5"></div>
+          <div id="cotizador-opciones" class="space-y-4 sm:space-y-5"></div>
 
           <div class="pt-4 border-t border-white/10 space-y-3">
-            <label class="block text-xs uppercase tracking-wider text-zinc-400 font-semibold">Datos de tu Evento</label>
+            <label class="block text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Datos de tu Evento</label>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <input type="text" id="cli-nombre" placeholder="Tu nombre *"
-                     class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400" />
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400" />
               <input type="date" id="cli-fecha"
-                     class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400" />
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400" />
             </div>
             <input type="text" id="cli-lugar" placeholder="Salón, colonia o ciudad (Ej. Xalapa, Salón Ghal)"
-                   class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400" />
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400" />
             <select id="cli-ensayo"
-                    class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400">
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400">
               <option value="Ensayos a domicilio / salón propio (Sin costo extra)">Ensayos a domicilio / salón propio (Sin costo extra)</option>
               <option value="Requiero estudio de baile (Cotizar renta según ensayos)">Requiero estudio de baile (Cotizar renta según ensayos)</option>
             </select>
@@ -351,38 +358,38 @@
         </div>
 
         <!-- Panel derecho: Resumen en vivo -->
-        <div class="lg:col-span-5 glow-card glow-card-featured rounded-3xl p-5 sm:p-7 lg:sticky lg:top-24">
-          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <div class="lg:col-span-5 glow-card glow-card-featured rounded-3xl p-4 sm:p-7 lg:sticky lg:top-24">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
             <div>
-              <span class="text-xs uppercase tracking-wider text-amber-400 font-semibold">Resumen Estimado</span>
-              <h3 id="resumen-titulo" class="font-serif-display text-xl font-bold text-white mt-0.5">XV Años a la Medida</h3>
+              <span class="text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Resumen Estimado</span>
+              <h3 id="resumen-titulo" class="font-serif-display text-lg sm:text-xl font-bold text-white mt-0.5">XV Años a la Medida</h3>
             </div>
             <span class="px-2.5 py-1 rounded-full text-[11px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
               MXN
             </span>
           </div>
 
-          <ul id="resumen-lista" class="my-5 space-y-2.5 text-sm text-zinc-300 max-h-64 overflow-y-auto pr-1"></ul>
+          <ul id="resumen-lista" class="my-4 space-y-2.5 text-xs sm:text-sm text-zinc-300 max-h-60 overflow-y-auto pr-1"></ul>
 
-          <div class="border-t border-white/10 pt-4">
+          <div class="border-t border-white/10 pt-3.5">
             <div class="flex items-baseline justify-between">
-              <span class="text-zinc-400 text-sm">Inversión estimada:</span>
-              <span id="resumen-total" class="font-serif-display text-3xl font-bold text-amber-300">$0</span>
+              <span class="text-zinc-400 text-xs sm:text-sm">Inversión estimada:</span>
+              <span id="resumen-total" class="font-serif-display text-2xl sm:text-3xl font-bold text-amber-300">$0</span>
             </div>
-            <p id="resumen-sesiones-nota" class="text-xs text-zinc-400 mt-1">
+            <p id="resumen-sesiones-nota" class="text-[11px] sm:text-xs text-zinc-400 mt-1">
               Incluye planeación musical y sesiones especificadas.
             </p>
           </div>
 
           <button onclick="enviarWhatsApp()"
-                  class="mt-6 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:brightness-110 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-xl shadow-emerald-600/20 transition">
-            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                  class="mt-5 w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:brightness-110 active:scale-98 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-xl shadow-emerald-600/20 transition">
+            <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
               <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
             </svg>
             Enviar Cotización por WhatsApp
           </button>
           <p class="text-[11px] text-center text-zinc-500 mt-2.5">
-            Se abrirá WhatsApp directo al <span class="text-zinc-300 font-medium">228 145 6997</span> con tu desglose listo.
+            Directo al <span class="text-zinc-300 font-medium">228 145 6997</span> con tu desglose listo.
           </p>
         </div>
       </div>
@@ -392,24 +399,36 @@
   <!-- ==================== FOOTER ==================== -->
   <footer class="border-t border-white/10 py-8 px-4 text-center text-xs text-zinc-500">
     <p class="text-zinc-300 font-semibold">Precision Dance Studio • Xalapa, Veracruz</p>
-    <p class="mt-1">Coreografías para XV Años, Bodas, Eventos Escolares y Shows Especiales • WhatsApp: 228 145 6997</p>
+    <p class="mt-1">Coreografías para XV Años, Bodas, Eventos Escolares y Shows • WhatsApp: 228 145 6997</p>
   </footer>
 
+  <!-- ==================== BARRA FLOTANTE INFERIOR SOLO PARA CELULAR ==================== -->
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#0d0d14]/95 backdrop-blur-lg border-t border-amber-400/25 px-4 py-2.5 flex items-center justify-between gap-3">
+    <div>
+      <span class="block text-[10px] uppercase tracking-wider text-zinc-400">Cotización actual</span>
+      <span id="mobile-bar-total" class="font-serif-display text-lg font-bold text-amber-300">$2,700</span>
+    </div>
+    <button onclick="irACotizador()"
+            class="px-4 py-2 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-zinc-950 font-bold text-xs shadow-md">
+      Ver / Enviar Cotización
+    </button>
+  </div>
+
   <!-- ==================== MODAL ADMINISTRADOR (SUPABASE) ==================== -->
-  <div id="modal-admin" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md overflow-y-auto p-3 sm:p-6">
-    <div class="max-w-4xl mx-auto bg-[#12121a] border border-amber-400/30 rounded-3xl p-5 sm:p-7 my-4 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+  <div id="modal-admin" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-4xl mx-auto bg-[#12121a] border border-amber-400/30 rounded-2xl sm:rounded-3xl p-4 sm:p-7 my-2 sm:my-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
         <div>
-          <span class="text-[11px] uppercase tracking-widest text-amber-400 font-bold">Panel de Control en Línea</span>
-          <h3 class="font-serif-display text-xl sm:text-2xl font-bold text-white">Administrador Precision Dance Studio</h3>
+          <span class="text-[10px] sm:text-[11px] uppercase tracking-widest text-amber-400 font-bold">Panel de Control en Línea</span>
+          <h3 class="font-serif-display text-lg sm:text-2xl font-bold text-white">Administrador Studio</h3>
         </div>
         <button onclick="cerrarAdmin()" class="p-2 rounded-xl bg-white/5 text-zinc-400 hover:text-white">✕</button>
       </div>
 
-      <!-- Login PIN (Sin pistas visibles) -->
+      <!-- Login PIN -->
       <div id="admin-login-box" class="py-8 max-w-sm mx-auto text-center space-y-4">
-        <p class="text-sm text-zinc-300">Acceso restringido. Ingresa tu clave de seguridad para administrar el sitio.</p>
-        <input type="password" id="admin-pin-input" placeholder="Clave de acceso"
+        <p class="text-xs sm:text-sm text-zinc-300">Acceso restringido. Ingresa tu clave de seguridad para administrar el sitio.</p>
+        <input type="password" id="admin-pin-input" inputmode="numeric" placeholder="Clave de acceso"
                onkeydown="if(event.key==='Enter') verificarPin()"
                class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-center text-white tracking-widest focus:outline-none focus:border-amber-400" />
         <button onclick="verificarPin()" class="w-full py-3 rounded-xl bg-amber-400 text-zinc-950 font-bold text-sm hover:brightness-110 transition">
@@ -419,29 +438,29 @@
       </div>
 
       <!-- Contenido del Administrador -->
-      <div id="admin-panel-content" class="hidden space-y-6 mt-5">
-        <div class="flex flex-wrap gap-2 border-b border-white/10 pb-4">
-          <button onclick="adminTab('precios')" id="adm-btn-precios" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-400 text-zinc-950">
+      <div id="admin-panel-content" class="hidden space-y-5 mt-4">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-white/10 pb-3">
+          <button onclick="adminTab('precios')" id="adm-btn-precios" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-400 text-zinc-950">
             1. Precios y Sesiones
           </button>
-          <button onclick="adminTab('galeria')" id="adm-btn-galeria" class="px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-zinc-300">
-            2. Fotos y Videos YouTube
+          <button onclick="adminTab('galeria')" id="adm-btn-galeria" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white/5 text-zinc-300">
+            2. Fotos y Videos
           </button>
-          <button onclick="adminTab('ajustes')" id="adm-btn-ajustes" class="px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-zinc-300">
-            3. Cambiar PIN y WhatsApp
+          <button onclick="adminTab('ajustes')" id="adm-btn-ajustes" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white/5 text-zinc-300">
+            3. PIN y WhatsApp
           </button>
         </div>
 
         <!-- TAB 1: PRECIOS Y SESIONES -->
         <div id="adm-sec-precios" class="space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <p class="text-xs text-zinc-400">Edita cualquier tarifa, descripción o número de sesiones por contrato y presiona Guardar.</p>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <p class="text-xs text-zinc-400">Edita tarifas, descripciones o sesiones incluidas y guarda.</p>
             <button onclick="guardarTodosServicios()" id="btn-guardar-servicios"
-                    class="shrink-0 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs shadow-lg">
+                    class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs shadow-lg">
               Guardar Cambios
             </button>
           </div>
-          <div id="admin-lista-servicios" class="space-y-3 max-h-[55vh] overflow-y-auto pr-1"></div>
+          <div id="admin-lista-servicios" class="space-y-3 max-h-[58vh] overflow-y-auto pr-1"></div>
         </div>
 
         <!-- TAB 2: FOTOS Y VIDEOS YOUTUBE -->
@@ -449,12 +468,12 @@
           <!-- Subir Fotografía -->
           <div class="rounded-2xl bg-black/40 border border-white/10 p-4 space-y-3">
             <h4 class="text-sm font-bold text-white flex items-center gap-2">
-              <span class="text-amber-400">📷</span> Subir nueva fotografía de evidencia
+              <span class="text-amber-400">📷</span> Subir fotografía de evidencia
             </h4>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <input type="text" id="gal-nuevo-titulo" placeholder="Título (Ej. Vals XV Años Salón Ghal)"
-                     class="px-3.5 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white" />
-              <select id="gal-nueva-cat" class="px-3.5 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input type="text" id="gal-nuevo-titulo" placeholder="Título (Ej. Vals XV Años)"
+                     class="px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs text-white" />
+              <select id="gal-nueva-cat" class="px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs text-white">
                 <option value="XV Años">XV Años</option>
                 <option value="Bodas">Bodas</option>
                 <option value="Escuelas">Escuelas</option>
@@ -463,37 +482,36 @@
                      class="text-xs text-zinc-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-amber-400 file:text-zinc-950 file:font-semibold" />
             </div>
             <button onclick="subirFotoGaleria()" id="btn-subir-foto"
-                    class="px-5 py-2.5 rounded-xl bg-amber-400 text-zinc-950 font-bold text-xs hover:brightness-110">
+                    class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-amber-400 text-zinc-950 font-bold text-xs hover:brightness-110">
               Subir Fotografía
             </button>
           </div>
 
-          <!-- Agregar Video de YouTube (Ligero) -->
+          <!-- Agregar Video de YouTube -->
           <div class="rounded-2xl bg-black/40 border border-purple-500/25 p-4 space-y-3">
             <h4 class="text-sm font-bold text-white flex items-center gap-2">
-              <span class="text-red-400">▶</span> Agregar Video de YouTube (No pesa en la web)
+              <span class="text-red-400">▶</span> Agregar Video de YouTube
             </h4>
-            <p class="text-[11px] text-zinc-400">Pega el enlace público de YouTube (normal, Short o youtu.be). Mientras no agregues ninguno, no se mostrará espacio vacío.</p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <input type="text" id="yt-nuevo-titulo" placeholder="Título del video (Ej. Baile Sorpresa XV)"
-                     class="px-3.5 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white" />
-              <select id="yt-nueva-cat" class="px-3.5 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white">
+            <p class="text-[11px] text-zinc-400">Pega el enlace público de YouTube (normal, Short o youtu.be).</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input type="text" id="yt-nuevo-titulo" placeholder="Título del video"
+                     class="px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs text-white" />
+              <select id="yt-nueva-cat" class="px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs text-white">
                 <option value="XV Años">XV Años</option>
                 <option value="Bodas">Bodas</option>
                 <option value="Escuelas">Escuelas</option>
               </select>
               <input type="url" id="yt-nuevo-url" placeholder="https://www.youtube.com/watch?v=..."
-                     class="px-3.5 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white" />
+                     class="px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-xs text-white" />
             </div>
             <button onclick="agregarVideoYoutube()" id="btn-agregar-yt"
-                    class="px-5 py-2.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-bold text-xs">
-              Publicar Video de YouTube
+                    class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-bold text-xs">
+              Publicar Video
             </button>
           </div>
 
-          <!-- Lista actual de fotos y videos -->
           <div>
-            <h4 class="text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-3">Contenido publicado actualmente</h4>
+            <h4 class="text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-3">Contenido publicado</h4>
             <div id="admin-lista-galeria" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
           </div>
         </div>
@@ -501,19 +519,18 @@
         <!-- TAB 3: CAMBIAR PIN Y WHATSAPP -->
         <div id="adm-sec-ajustes" class="hidden space-y-4 max-w-md">
           <div>
-            <label class="block text-xs text-zinc-400 mb-1">Nuevo PIN / Contraseña de Administrador</label>
+            <label class="block text-xs text-zinc-400 mb-1">Nuevo PIN de Administrador</label>
             <input type="text" id="cfg-pin" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-amber-400/40 text-sm text-amber-300 font-bold tracking-widest" />
-            <p class="text-[11px] text-zinc-500 mt-1">Guárdalo en un lugar seguro; se actualizará en la nube al instante.</p>
           </div>
           <div>
-            <label class="block text-xs text-zinc-400 mb-1">Número de WhatsApp (con código país 52)</label>
+            <label class="block text-xs text-zinc-400 mb-1">Número de WhatsApp (con 52)</label>
             <input type="text" id="cfg-whatsapp" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white" />
           </div>
           <div>
             <label class="block text-xs text-zinc-400 mb-1">Nota sobre estudio / ensayos</label>
             <textarea id="cfg-nota" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white"></textarea>
           </div>
-          <button onclick="guardarConfigGeneral()" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-zinc-950 font-bold text-xs">
+          <button onclick="guardarConfigGeneral()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-500 text-zinc-950 font-bold text-xs">
             Guardar Ajustes
           </button>
         </div>
@@ -523,13 +540,11 @@
 
   <!-- ==================== LÓGICA JAVASCRIPT + SUPABASE ==================== -->
   <script>
-    // 1. CONFIGURACIÓN SUPABASE
     const SUPABASE_URL = 'https://kqgtyzsxwrkomdtuktkk.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_on1rkqvAIhSQonTODdk5fA_qTpEo_8H';
 
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // 2. CONFIGURACIÓN Y DATOS INICIALES
     let configApp = {
       whatsapp: '522281456997',
       admin_pin: '7492',
@@ -562,50 +577,13 @@
       { id: 'esc_41_60', categoria: 'escolar', titulo: 'Grupo de 41 a 60 Integrantes', subtitulo: 'Tarifa por hora de ensayo + Remix musical incluido', precio: 300, unidad: 'Por hora', sesiones: 'Sesiones según calendario', destacado: false, orden: 35 }
     ];
 
-    // Galería inicial con fotografías profesionales de muestra (reemplazables desde el Admin)
     let galeriaItems = [
-      {
-        id: 'demo1',
-        tipo: 'imagen',
-        titulo: 'Vals Principal & Chisperos en Pista',
-        categoria: 'XV Años',
-        imagen_url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80'
-      },
-      {
-        id: 'demo2',
-        tipo: 'imagen',
-        titulo: 'Baile Sorpresa con Chambelanes',
-        categoria: 'XV Años',
-        imagen_url: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=1000&q=80'
-      },
-      {
-        id: 'demo3',
-        tipo: 'imagen',
-        titulo: 'Primer Baile Romántico de Novios',
-        categoria: 'Bodas',
-        imagen_url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80'
-      },
-      {
-        id: 'demo4',
-        tipo: 'imagen',
-        titulo: 'Coreografía Novios y Cortejo',
-        categoria: 'Bodas',
-        imagen_url: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=80'
-      },
-      {
-        id: 'demo5',
-        tipo: 'imagen',
-        titulo: 'Coreografía Grupal Interescolar',
-        categoria: 'Escuelas',
-        imagen_url: 'https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=1000&q=80'
-      },
-      {
-        id: 'demo6',
-        tipo: 'imagen',
-        titulo: 'Montaje Urbano y Escenario',
-        categoria: 'Escuelas',
-        imagen_url: 'https://images.unsplash.com/photo-1535525153412-5a42439a210d?auto=format&fit=crop&w=1000&q=80'
-      }
+      { id: 'demo1', tipo: 'imagen', titulo: 'Vals Principal & Chisperos en Pista', categoria: 'XV Años', imagen_url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80' },
+      { id: 'demo2', tipo: 'imagen', titulo: 'Baile Sorpresa con Chambelanes', categoria: 'XV Años', imagen_url: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=1000&q=80' },
+      { id: 'demo3', tipo: 'imagen', titulo: 'Primer Baile Romántico de Novios', categoria: 'Bodas', imagen_url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80' },
+      { id: 'demo4', tipo: 'imagen', titulo: 'Coreografía Novios y Cortejo', categoria: 'Bodas', imagen_url: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=80' },
+      { id: 'demo5', tipo: 'imagen', titulo: 'Coreografía Grupal Interescolar', categoria: 'Escuelas', imagen_url: 'https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=1000&q=80' },
+      { id: 'demo6', tipo: 'imagen', titulo: 'Montaje Urbano y Escenario', categoria: 'Escuelas', imagen_url: 'https://images.unsplash.com/photo-1535525153412-5a42439a210d?auto=format&fit=crop&w=1000&q=80' }
     ];
 
     let tabActual = 'xv';
@@ -621,7 +599,6 @@
       escolarHoras: 10
     };
 
-    // Extraer ID limpio de cualquier URL de YouTube
     function extraerYoutubeId(url) {
       if (!url) return null;
       const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
@@ -629,7 +606,6 @@
       return match ? match[1] : null;
     }
 
-    // 3. SINCRONIZACIÓN CON SUPABASE
     async function cargarDesdeSupabase() {
       if (!supabaseClient) return;
       try {
@@ -659,8 +635,7 @@
       renderCotizadorOpciones();
     }
 
-    // 4. SALTO DIRECTO AL COTIZADOR
-    function irACotizador(tipo, servicioId = null) {
+    function irACotizador(tipo = null, servicioId = null) {
       if (tipo) setCotizadorTipo(tipo);
       if (servicioId) {
         if (tipo === 'boda') cotState.bodaId = servicioId;
@@ -671,19 +646,18 @@
         renderCotizadorOpciones();
       }
       const el = document.getElementById('cotizador');
-      const y = el.getBoundingClientRect().top + window.scrollY - 72;
+      const y = el.getBoundingClientRect().top + window.scrollY - 68;
       window.scrollTo({ top: y, behavior: 'instant' });
     }
 
-    // 5. RENDERIZADO DE SERVICIOS Y TARIFAS
     function cambiarTab(tab) {
       tabActual = tab;
       document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.className = 'tab-btn px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white/5 text-zinc-300 border border-white/10 hover:border-amber-400/40';
+        btn.className = 'tab-btn py-2.5 px-2 sm:px-6 rounded-full text-xs sm:text-sm font-semibold transition bg-white/5 text-zinc-300 border border-white/10 hover:border-amber-400/40';
       });
       const activeBtn = document.getElementById(`tab-btn-${tab}`);
       if (activeBtn) {
-        activeBtn.className = 'tab-btn px-5 py-2.5 rounded-full text-sm font-semibold transition bg-amber-400 text-zinc-950 shadow-lg shadow-amber-500/20';
+        activeBtn.className = 'tab-btn py-2.5 px-2 sm:px-6 rounded-full text-xs sm:text-sm font-semibold transition bg-amber-400 text-zinc-950 shadow-lg shadow-amber-500/20';
       }
 
       const cont = document.getElementById('contenedor-servicios');
@@ -691,12 +665,12 @@
         const paquetes = servicios.filter(s => s.categoria === 'xv_paquete');
         const extras = servicios.filter(s => s.categoria === 'xv_extra');
         cont.innerHTML = `
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
             ${paquetes.map(p => tarjetaServicioHTML(p, 'xv')).join('')}
           </div>
-          <div class="mt-10">
-            <h3 class="font-serif-display text-xl font-bold text-white mb-4">Armado a la Carta y Efectos Especiales</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="mt-9">
+            <h3 class="font-serif-display text-lg sm:text-xl font-bold text-white mb-3.5">Armado a la Carta y Efectos Especiales</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               ${extras.map(ex => `
                 <div class="glow-card rounded-2xl p-4 flex flex-col justify-between">
                   <div>
@@ -718,7 +692,7 @@
       } else {
         const lista = servicios.filter(s => s.categoria === tab);
         cont.innerHTML = `
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
             ${lista.map(item => tarjetaServicioHTML(item, tab)).join('')}
           </div>
         `;
@@ -727,7 +701,7 @@
 
     function tarjetaServicioHTML(item, tipo) {
       return `
-        <div class="glow-card ${item.destacado ? 'glow-card-featured' : ''} rounded-3xl p-6 flex flex-col justify-between">
+        <div class="glow-card ${item.destacado ? 'glow-card-featured' : ''} rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-400/15 text-amber-300 border border-amber-400/30">
@@ -736,15 +710,15 @@
               ${item.destacado ? '<span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">★ Más pedido</span>' : ''}
             </div>
             <h3 class="font-serif-display text-xl font-bold text-white">${item.titulo}</h3>
-            <p class="text-zinc-400 text-sm mt-2 leading-relaxed">${item.subtitulo}</p>
+            <p class="text-zinc-400 text-xs sm:text-sm mt-2 leading-relaxed">${item.subtitulo}</p>
           </div>
-          <div class="mt-6 pt-4 border-t border-white/10">
+          <div class="mt-5 pt-4 border-t border-white/10">
             <div class="flex items-baseline gap-1.5">
               <span class="font-serif-display text-3xl font-bold text-white">$${Number(item.precio).toLocaleString()}</span>
               <span class="text-xs text-zinc-400">/ ${item.unidad}</span>
             </div>
             <button onclick="irACotizador('${tipo}', '${item.id}')"
-                    class="mt-4 w-full py-2.5 rounded-xl text-xs font-bold transition ${item.destacado ? 'bg-amber-400 text-zinc-950 hover:brightness-110' : 'bg-white/10 text-white hover:bg-amber-400 hover:text-zinc-950'}">
+                    class="mt-3.5 w-full py-3 rounded-xl text-xs font-bold transition ${item.destacado ? 'bg-amber-400 text-zinc-950 hover:brightness-110' : 'bg-white/10 text-white hover:bg-amber-400 hover:text-zinc-950'}">
               Seleccionar y Cotizar
             </button>
           </div>
@@ -752,13 +726,12 @@
       `;
     }
 
-    // 6. GALERÍA REAL (FOTOS + VIDEOS YOUTUBE LIGEROS)
     function filtrarGaleria(cat) {
       filtroGalActual = cat;
       document.querySelectorAll('.gal-filter').forEach(b => {
         b.className = b.textContent.trim() === cat
-          ? 'gal-filter px-3.5 py-1.5 rounded-full text-xs font-medium bg-amber-400 text-zinc-950'
-          : 'gal-filter px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-zinc-300 border border-white/10';
+          ? 'gal-filter shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-amber-400 text-zinc-950'
+          : 'gal-filter shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-zinc-300 border border-white/10';
         if (b.id === 'btn-filtro-videos' && !galeriaItems.some(i => i.tipo === 'youtube')) {
           b.classList.add('hidden');
         }
@@ -770,13 +743,9 @@
       const todosVideos = galeriaItems.filter(g => g.tipo === 'youtube' && g.youtube_id);
       const todasFotos = galeriaItems.filter(g => g.tipo !== 'youtube');
 
-      // Mostrar botón de filtro "Videos" únicamente si existen videos cargados
       const btnVideos = document.getElementById('btn-filtro-videos');
-      if (btnVideos) {
-        btnVideos.classList.toggle('hidden', todosVideos.length === 0);
-      }
+      if (btnVideos) btnVideos.classList.toggle('hidden', todosVideos.length === 0);
 
-      // Filtrar videos
       const videosFiltrados = filtroGalActual === 'Todas' || filtroGalActual === 'Videos'
         ? todosVideos
         : todosVideos.filter(v => v.categoria === filtroGalActual);
@@ -797,8 +766,8 @@
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowfullscreen></iframe>
             </div>
-            <div class="p-4 flex items-center justify-between gap-2">
-              <h4 class="text-sm font-semibold text-white truncate">${v.titulo}</h4>
+            <div class="p-3.5 flex items-center justify-between gap-2">
+              <h4 class="text-xs sm:text-sm font-semibold text-white truncate">${v.titulo}</h4>
               <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-red-500/15 text-red-300 border border-red-500/30">
                 ▶ ${v.categoria}
               </span>
@@ -810,7 +779,6 @@
         gridVideos.innerHTML = '';
       }
 
-      // Filtrar fotografías
       const gridFotos = document.getElementById('grid-galeria');
       if (filtroGalActual === 'Videos') {
         gridFotos.innerHTML = '';
@@ -821,19 +789,14 @@
         ? todasFotos
         : todasFotos.filter(g => g.categoria === filtroGalActual);
 
-      if (fotosFiltradas.length === 0 && videosFiltrados.length === 0) {
-        gridFotos.innerHTML = `<p class="text-zinc-400 text-sm col-span-full text-center py-8">Aún no hay contenido en esta categoría.</p>`;
-        return;
-      }
-
       gridFotos.innerHTML = fotosFiltradas.map(g => `
         <div class="glow-card rounded-2xl overflow-hidden group">
           <div class="aspect-[4/3] overflow-hidden bg-zinc-900">
             <img src="${g.imagen_url}" alt="${g.titulo}" loading="lazy"
                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
           </div>
-          <div class="p-4 flex items-center justify-between gap-2">
-            <h4 class="text-sm font-semibold text-white truncate">${g.titulo}</h4>
+          <div class="p-3.5 flex items-center justify-between gap-2">
+            <h4 class="text-xs sm:text-sm font-semibold text-white truncate">${g.titulo}</h4>
             <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-400/15 text-amber-300 border border-amber-400/25">
               ${g.categoria}
             </span>
@@ -842,14 +805,13 @@
       `).join('');
     }
 
-    // 7. COTIZADOR INTERACTIVO
     function setCotizadorTipo(tipo) {
       cotTipoActual = tipo;
       document.querySelectorAll('.cot-tipo-btn').forEach(b => {
-        b.className = 'cot-tipo-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-zinc-300 border border-white/10';
+        b.className = 'cot-tipo-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-zinc-300 border border-white/10';
       });
       const active = document.getElementById(`cot-tipo-${tipo}`);
-      if (active) active.className = 'cot-tipo-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 text-zinc-950';
+      if (active) active.className = 'cot-tipo-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 text-zinc-950';
       renderCotizadorOpciones();
     }
 
@@ -866,38 +828,38 @@
         const extrasList = servicios.filter(s => s.categoria === 'xv_extra' && s.id !== 'xv_coreo_extra' && s.id !== 'xv_bailarin');
 
         box.innerHTML = `
-          <div class="flex items-center justify-between p-3.5 rounded-2xl bg-black/40 border border-white/10">
-            <div>
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-black/40 border border-white/10">
+            <div class="min-w-0">
               <p class="text-sm font-semibold text-white">Coreografías a montar</p>
               <p class="text-xs text-zinc-400">$${Number(coreoSrv.precio).toLocaleString()} c/u • ${coreoSrv.sesiones}</p>
             </div>
-            <div class="flex items-center gap-3">
-              <button type="button" onclick="cambiarCantidad('xvCoreos', -1)" class="w-8 h-8 rounded-lg bg-white/10 text-white font-bold">-</button>
-              <span class="font-bold text-amber-300 w-4 text-center">${cotState.xvCoreos}</span>
-              <button type="button" onclick="cambiarCantidad('xvCoreos', 1)" class="w-8 h-8 rounded-lg bg-amber-400 text-zinc-950 font-bold">+</button>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <button type="button" onclick="cambiarCantidad('xvCoreos', -1)" class="w-9 h-9 rounded-xl bg-white/10 text-white font-bold text-base">-</button>
+              <span class="font-bold text-amber-300 w-5 text-center">${cotState.xvCoreos}</span>
+              <button type="button" onclick="cambiarCantidad('xvCoreos', 1)" class="w-9 h-9 rounded-xl bg-amber-400 text-zinc-950 font-bold text-base">+</button>
             </div>
           </div>
 
-          <div class="flex items-center justify-between p-3.5 rounded-2xl bg-black/40 border border-white/10">
-            <div>
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-black/40 border border-white/10">
+            <div class="min-w-0">
               <p class="text-sm font-semibold text-white">Bailarines / Chambelanes Pro</p>
               <p class="text-xs text-zinc-400">$${Number(bailarinSrv.precio).toLocaleString()} c/u • ${bailarinSrv.sesiones}</p>
             </div>
-            <div class="flex items-center gap-3">
-              <button type="button" onclick="cambiarCantidad('xvBailarines', -1)" class="w-8 h-8 rounded-lg bg-white/10 text-white font-bold">-</button>
-              <span class="font-bold text-amber-300 w-4 text-center">${cotState.xvBailarines}</span>
-              <button type="button" onclick="cambiarCantidad('xvBailarines', 1)" class="w-8 h-8 rounded-lg bg-amber-400 text-zinc-950 font-bold">+</button>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <button type="button" onclick="cambiarCantidad('xvBailarines', -1)" class="w-9 h-9 rounded-xl bg-white/10 text-white font-bold text-base">-</button>
+              <span class="font-bold text-amber-300 w-5 text-center">${cotState.xvBailarines}</span>
+              <button type="button" onclick="cambiarCantidad('xvBailarines', 1)" class="w-9 h-9 rounded-xl bg-amber-400 text-zinc-950 font-bold text-base">+</button>
             </div>
           </div>
 
           <div>
-            <label class="block text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-2">Efectos Especiales y Música</label>
+            <label class="block text-[11px] uppercase tracking-wider text-zinc-400 font-semibold mb-2">Efectos Especiales y Música</label>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               ${extrasList.map(ex => `
                 <label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-black/40 border ${cotState.xvExtras[ex.id] ? 'border-amber-400/60 bg-amber-400/5' : 'border-white/10'} cursor-pointer">
                   <div class="flex items-center gap-2.5 min-w-0">
                     <input type="checkbox" ${cotState.xvExtras[ex.id] ? 'checked' : ''} onchange="toggleExtra('${ex.id}')"
-                           class="accent-amber-400 w-4 h-4 rounded" />
+                           class="accent-amber-400 w-4 h-4 rounded shrink-0" />
                     <span class="text-xs text-white truncate">${ex.titulo}</span>
                   </div>
                   <span class="text-xs font-bold text-amber-300 shrink-0">+$${Number(ex.precio).toLocaleString()}</span>
@@ -910,13 +872,13 @@
         const bodas = servicios.filter(s => s.categoria === 'boda');
         box.innerHTML = `
           <div class="space-y-2.5">
-            <label class="block text-xs uppercase tracking-wider text-zinc-400 font-semibold">Elige tu modalidad de Boda</label>
+            <label class="block text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Elige tu modalidad de Boda</label>
             ${bodas.map(b => `
               <label class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-black/40 border ${cotState.bodaId === b.id ? 'border-amber-400 bg-amber-400/5' : 'border-white/10'} cursor-pointer">
-                <div class="flex items-start gap-3">
+                <div class="flex items-start gap-3 min-w-0">
                   <input type="radio" name="boda_opt" ${cotState.bodaId === b.id ? 'checked' : ''} onchange="cotState.bodaId='${b.id}'; renderCotizadorOpciones();"
-                         class="mt-1 accent-amber-400" />
-                  <div>
+                         class="mt-1 accent-amber-400 shrink-0" />
+                  <div class="min-w-0">
                     <p class="text-sm font-semibold text-white">${b.titulo}</p>
                     <p class="text-xs text-zinc-400">${b.sesiones}</p>
                   </div>
@@ -932,9 +894,9 @@
         const esPorHora = selEsc.unidad.toLowerCase().includes('hora');
         box.innerHTML = `
           <div class="space-y-3">
-            <label class="block text-xs uppercase tracking-wider text-zinc-400 font-semibold">Cantidad de Integrantes</label>
+            <label class="block text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Cantidad de Integrantes</label>
             <select onchange="cotState.escolarId=this.value; renderCotizadorOpciones();"
-                    class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-sm text-white">
+                    class="w-full px-3.5 py-3 rounded-xl bg-black/60 border border-white/15 text-xs sm:text-sm text-white">
               ${escolares.map(e => `
                 <option value="${e.id}" ${cotState.escolarId === e.id ? 'selected' : ''}>
                   ${e.titulo} — $${Number(e.precio).toLocaleString()} (${e.unidad})
@@ -942,15 +904,15 @@
               `).join('')}
             </select>
             ${esPorHora ? `
-              <div class="flex items-center justify-between p-3.5 rounded-2xl bg-black/40 border border-white/10">
+              <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-black/40 border border-white/10">
                 <div>
                   <p class="text-sm font-semibold text-white">Horas estimadas de ensayo</p>
                   <p class="text-xs text-zinc-400">Para grupos de +21 integrantes se cotiza por hora</p>
                 </div>
-                <div class="flex items-center gap-3">
-                  <button type="button" onclick="cambiarCantidad('escolarHoras', -1)" class="w-8 h-8 rounded-lg bg-white/10 text-white font-bold">-</button>
+                <div class="flex items-center gap-2.5 shrink-0">
+                  <button type="button" onclick="cambiarCantidad('escolarHoras', -1)" class="w-9 h-9 rounded-xl bg-white/10 text-white font-bold">-</button>
                   <span class="font-bold text-amber-300 w-6 text-center">${cotState.escolarHoras}</span>
-                  <button type="button" onclick="cambiarCantidad('escolarHoras', 1)" class="w-8 h-8 rounded-lg bg-amber-400 text-zinc-950 font-bold">+</button>
+                  <button type="button" onclick="cambiarCantidad('escolarHoras', 1)" class="w-9 h-9 rounded-xl bg-amber-400 text-zinc-950 font-bold">+</button>
                 </div>
               </div>
             ` : ''}
@@ -975,6 +937,7 @@
     function actualizarResumen() {
       const lista = document.getElementById('resumen-lista');
       const totalEl = document.getElementById('resumen-total');
+      const mobileBarTotal = document.getElementById('mobile-bar-total');
       const tituloEl = document.getElementById('resumen-titulo');
       const notaEl = document.getElementById('resumen-sesiones-nota');
 
@@ -1026,7 +989,9 @@
         </li>
       `).join('');
 
-      totalEl.textContent = `$${total.toLocaleString()}`;
+      const formatted = `$${total.toLocaleString()}`;
+      totalEl.textContent = formatted;
+      if (mobileBarTotal) mobileBarTotal.textContent = formatted;
       return { items, total };
     }
 
@@ -1054,7 +1019,7 @@
       window.open(url, '_blank');
     }
 
-    // 8. PANEL ADMINISTRADOR
+    // PANEL ADMINISTRADOR
     function abrirAdmin() {
       document.getElementById('modal-admin').classList.remove('hidden');
       document.getElementById('admin-status-db').textContent = supabaseClient
@@ -1085,8 +1050,8 @@
       ['precios', 'galeria', 'ajustes'].forEach(t => {
         document.getElementById(`adm-sec-${t}`).classList.toggle('hidden', t !== tab);
         document.getElementById(`adm-btn-${t}`).className = t === tab
-          ? 'px-4 py-2 rounded-xl text-xs font-bold bg-amber-400 text-zinc-950'
-          : 'px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-zinc-300';
+          ? 'shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-400 text-zinc-950'
+          : 'shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white/5 text-zinc-300';
       });
     }
 
@@ -1097,22 +1062,22 @@
           <div class="sm:col-span-4">
             <span class="text-[10px] uppercase text-amber-400 font-bold">${s.categoria}</span>
             <input type="text" data-idx="${idx}" data-field="titulo" value="${s.titulo}"
-                   class="adm-srv-input w-full mt-0.5 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/10 text-xs text-white font-semibold" />
+                   class="adm-srv-input w-full mt-0.5 px-2.5 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs text-white font-semibold" />
           </div>
           <div class="sm:col-span-3">
             <label class="block text-[10px] text-zinc-400">Sesiones / Contrato</label>
             <input type="text" data-idx="${idx}" data-field="sesiones" value="${s.sesiones}"
-                   class="adm-srv-input w-full mt-0.5 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/10 text-xs text-emerald-300" />
+                   class="adm-srv-input w-full mt-0.5 px-2.5 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs text-emerald-300" />
           </div>
           <div class="sm:col-span-2">
             <label class="block text-[10px] text-zinc-400">Precio ($ MXN)</label>
-            <input type="number" data-idx="${idx}" data-field="precio" value="${s.precio}"
-                   class="adm-srv-input w-full mt-0.5 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/10 text-xs text-amber-300 font-bold" />
+            <input type="number" inputmode="numeric" data-idx="${idx}" data-field="precio" value="${s.precio}"
+                   class="adm-srv-input w-full mt-0.5 px-2.5 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs text-amber-300 font-bold" />
           </div>
           <div class="sm:col-span-3">
             <label class="block text-[10px] text-zinc-400">Descripción breve</label>
             <input type="text" data-idx="${idx}" data-field="subtitulo" value="${s.subtitulo}"
-                   class="adm-srv-input w-full mt-0.5 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/10 text-xs text-zinc-300" />
+                   class="adm-srv-input w-full mt-0.5 px-2.5 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs text-zinc-300" />
           </div>
         </div>
       `).join('');
@@ -1150,15 +1115,15 @@
         return `
           <div class="rounded-xl bg-black/50 border border-white/10 overflow-hidden">
             <div class="relative">
-              <img src="${thumb}" class="w-full h-28 object-cover" />
+              <img src="${thumb}" class="w-full h-24 sm:h-28 object-cover" />
               ${esVideo ? '<span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded bg-red-600 text-white text-[10px] font-bold">▶ YouTube</span>' : ''}
             </div>
-            <div class="p-2.5 flex items-center justify-between gap-2">
+            <div class="p-2 flex items-center justify-between gap-1.5">
               <div class="min-w-0">
-                <p class="text-xs text-white font-semibold truncate">${g.titulo}</p>
+                <p class="text-[11px] text-white font-semibold truncate">${g.titulo}</p>
                 <span class="text-[10px] text-amber-400">${g.categoria}</span>
               </div>
-              <button onclick="eliminarFotoGaleria('${g.id}')" class="px-2 py-1 rounded bg-red-500/20 text-red-300 text-[10px] hover:bg-red-500 hover:text-white">
+              <button onclick="eliminarFotoGaleria('${g.id}')" class="shrink-0 px-2 py-1 rounded bg-red-500/20 text-red-300 text-[10px] hover:bg-red-500 hover:text-white">
                 Borrar
               </button>
             </div>
@@ -1177,7 +1142,7 @@
       }
 
       const btn = document.getElementById('btn-subir-foto');
-      btn.textContent = 'Subiendo imagen...';
+      btn.textContent = 'Subiendo...';
 
       const ext = archivo.name.split('.').pop();
       const fileName = `pds_${Date.now()}.${ext}`;
@@ -1219,7 +1184,7 @@
       }
 
       const btn = document.getElementById('btn-agregar-yt');
-      btn.textContent = 'Publicando video...';
+      btn.textContent = 'Publicando...';
 
       const thumbUrl = `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
       const { data: inserted, error } = await supabaseClient
@@ -1236,7 +1201,7 @@
         document.getElementById('yt-nuevo-titulo').value = '';
         document.getElementById('yt-nuevo-url').value = '';
       }
-      btn.textContent = 'Publicar Video de YouTube';
+      btn.textContent = 'Publicar Video';
     }
 
     async function eliminarFotoGaleria(id) {
@@ -1270,7 +1235,6 @@
       alert('Configuración y PIN actualizados correctamente.');
     }
 
-    // Inicializar al cargar
     renderTodo();
     cargarDesdeSupabase();
   </script>

@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Precision Dance Studio | Coreografías y Shows para Eventos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #09090d;
+      --bg-card: #12121a;
+      --gold: #e5b963;
+      --gold-glow: rgba(229, 185, 99, 0.35);
+      --purple-glow: rgba(139, 92, 246, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg-main);
+      color: #f4f4f6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* EFECTO BACKLIGHT TIPO REFERENCIA */
+    .backlight-logo-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .backlight-logo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -12px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(229,185,99,0.55) 0%, rgba(168,85,247,0.35) 45%, transparent 72%);
+      filter: blur(18px);
+      opacity: 0.75;
+      transition: all 0.35s ease;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .backlight-logo-wrap:hover::before {
+      inset: -20px;
+      opacity: 1;
+      filter: blur(22px);
+      background: radial-gradient(circle, rgba(229,185,99,0.85) 0%, rgba(168,85,247,0.55) 50%, transparent 75%);
+    }
+    .logo-blend {
+      position: relative;
+      z-index: 1;
+      mix-blend-mode: lighten;
+      transition: transform 0.35s ease;
+    }
+    .backlight-logo-wrap:hover .logo-blend {
+      transform: scale(1.04);
+    }
+
+    /* Tarjetas con Backlight al pasar el cursor */
+    .glow-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(22, 22, 32, 0.95) 0%, rgba(13, 13, 19, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.35s ease;
+    }
+    .glow-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(229, 185, 99, 0.5);
+      box-shadow: 0 0 32px -4px rgba(229, 185, 99, 0.28), 0 0 60px -15px rgba(139, 92, 246, 0.25);
+    }
+    .glow-card-featured {
+      border-color: rgba(229, 185, 99, 0.45);
+      box-shadow: 0 0 28px -6px rgba(229, 185, 99, 0.22);
+    }
+
+    /* Scrollbar discreto */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #09090d; }
+    ::-webkit-scrollbar-thumb { background: #272736; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #e5b963; }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-200">
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#09090d]/85 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="backlight-logo-wrap">
+          <img src="./logo.jpg" alt="Precision Dance Studio Logo"
+               onerror="this.style.display='none'; document.getElementById('logo-fallback-nav').style.display='flex';"
+               class="logo-blend h-11 w-11 sm:h-12 sm:w-12 object-contain rounded-lg" />
+          <div id="logo-fallback-nav" style="display:none;"
+               class="relative z-10 h-11 w-11 rounded-lg bg-amber-400/15 border border-amber-400/50 items-center justify-center font-serif-display font-bold text-amber-300 text-lg">
+            PDSA
+          </div>
+        </div>
+        <div>
+          <span class="block font-serif-display text-base sm:text-lg font-bold tracking-wide text-white leading-tight">
+            Precision Dance Studio
+          </span>
+          <span class="block text-[11px] uppercase tracking-[0.2em] text-amber-400/90">
+            Xalapa • Coreografías & Shows
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-300">
+        <a href="#servicios" class="hover:text-amber-300 transition">Paquetes y Tarifas</a>
+        <a href="#galeria" class="hover:text-amber-300 transition">Resultados Reales</a>
+        <a href="#cotizador" class="hover:text-amber-300 transition">Cotizador</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="irACotizador('xv')"
+                class="px-4 py-2 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-zinc-950 font-semibold text-xs sm:text-sm hover:brightness-110 transition shadow-lg shadow-amber-500/20">
+          Cotizar Evento
+        </button>
+        <button onclick="abrirAdmin()" title="Panel Administrador"
+                class="p-2 rounded-full border border-white/10 bg-white/5 text-zinc-400 hover:text-amber-300 hover:border-amber-400/40 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="inicio" class="relative pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 overflow-hidden">
+    <!-- Luz ambiental de fondo -->
+    <div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[540px] h-[340px] bg-amber-500/10 rounded-full blur-[120px]"></div>
+
+    <div class="max-w-5xl mx-auto text-center relative z-10">
+      <!-- Logo Protagonista con Backlight -->
+      <div class="mb-6 flex justify-center">
+        <div class="backlight-logo-wrap p-2">
+          <img src="./logo.jpg" alt="Precision Dance Studio"
+               onerror="this.style.display='none'; document.getElementById('logo-fallback-hero').style.display='flex';"
+               class="logo-blend h-28 sm:h-36 w-auto object-contain rounded-2xl" />
+          <div id="logo-fallback-hero" style="display:none;"
+               class="relative z-10 px-6 py-4 rounded-2xl bg-zinc-900/90 border border-amber-400/40 items-center justify-center font-serif-display text-3xl font-bold text-amber-300 tracking-widest">
+            PDSA
+          </div>
+        </div>
+      </div>
+
+      <span class="inline-block px-3.5 py-1 rounded-full text-xs font-medium tracking-wider uppercase bg-amber-400/10 text-amber-300 border border-amber-400/25 mb-4">
+        XV Años • Bodas • Escuelas y Grupos
+      </span>
+
+      <h1 class="font-serif-display text-3xl sm:text-5xl md:text-6xl font-bold text-white leading-tight max-w-3xl mx-auto">
+        Haz que tu baile sea el momento <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200">más inolvidable</span> de la noche
+      </h1>
+
+      <p class="mt-4 text-zinc-300 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        Montaje coreográfico profesional desde cero, bailarines de apoyo, edición musical y efectos especiales en escena. No necesitas experiencia previa.
+      </p>
+
+      <!-- Botones directos sin scroll lento -->
+      <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button onclick="irACotizador('xv')"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-zinc-950 font-bold text-sm sm:text-base hover:brightness-110 transition shadow-xl shadow-amber-500/20">
+          Armar mi Cotización al Instante
+        </button>
+        <a href="#servicios"
+           class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white/5 border border-white/15 text-white font-medium text-sm sm:text-base hover:bg-white/10 transition">
+          Ver Paquetes y Sesiones
+        </a>
+      </div>
+
+      <!-- BARRA DE BENEFICIOS (ARREGLADA PARA CELULAR SIN ENCIMARSE) -->
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-4xl mx-auto text-left">
+        <div class="glow-card rounded-2xl p-4 flex items-center gap-3.5">
+          <div class="h-10 w-10 shrink-0 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300 font-bold text-sm">
+            100%
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-white font-semibold text-sm leading-snug">Adaptado a tu nivel</h3>
+            <p class="text-zinc-400 text-xs mt-0.5 leading-snug">Paso a paso aunque nunca hayas bailado.</p>
+          </div>
+        </div>
+
+        <div class="glow-card rounded-2xl p-4 flex items-center gap-3.5">
+          <div class="h-10 w-10 shrink-0 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-white font-semibold text-sm leading-snug">Ensayos a domicilio</h3>
+            <p class="text-zinc-400 text-xs mt-0.5 leading-snug">Vamos a tu casa/salón o usa nuestro estudio.</p>
+          </div>
+        </div>
+
+        <div class="glow-card rounded-2xl p-4 flex items-center gap-3.5">
+          <div class="h-10 w-10 shrink-0 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300 font-bold text-sm">
+            FX
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-white font-semibold text-sm leading-snug">Producción y Shows</h3>
+            <p class="text-zinc-400 text-xs mt-0.5 leading-snug">Bengalas, confeti, telas, fuego y remix.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECCIÓN DE SERVICIOS Y PAQUETES ==================== -->
+  <section id="servicios" class="py-14 px-4 border-t border-white/10 bg-[#0c0c12]">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">Transparencia Total</span>
+        <h2 class="font-serif-display text-2xl sm:text-4xl font-bold text-white mt-2">
+          Elige tu tipo de evento
+        </h2>
+        <p class="text-zinc-400 text-sm sm:text-base mt-2">
+          Cada contratación especifica claramente las sesiones de ensayo incluidas para que llegues con total seguridad a tu presentación.
+        </p>
+      </div>
+
+      <!-- Pestañas de categorías -->
+      <div class="mt-8 flex flex-wrap justify-center gap-2 sm:gap-3">
+        <button onclick="cambiarTab('xv')" id="tab-btn-xv"
+                class="tab-btn px-5 py-2.5 rounded-full text-sm font-semibold transition bg-amber-400 text-zinc-950 shadow-lg shadow-amber-500/20">
+          XV Años
+        </button>
+        <button onclick="cambiarTab('boda')" id="tab-btn-boda"
+                class="tab-btn px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white/5 text-zinc-300 border border-white/10 hover:border-amber-400/40">
+          Bodas
+        </button>
+        <button onclick="cambiarTab('escolar')" id="tab-btn-escolar"
+                class="tab-btn px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white/5 text-zinc-300 border border-white/10 hover:border-amber-400/40">
+          Escuelas y Grupos
+        </button>
+      </div>
+
+      <!-- Contenedor dinámico de tarjetas -->
+      <div id="contenedor-servicios" class="mt-10"></div>
+
+      <!-- Nota aclaratoria sobre ensayos -->
+      <div class="mt-8 rounded-2xl bg-white/[0.03] border border-white/10 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <span class="text-amber-400 text-lg mt-0.5">✦</span>
+          <div>
+            <h4 class="text-sm font-semibold text-white">Modalidad de Ensayos Flexible</h4>
+            <p id="texto-nota-estudio" class="text-xs sm:text-sm text-zinc-400 mt-0.5">
+              Ensayos a domicilio o en salón sin costo extra. Renta de estudio climatizado disponible.
+            </p>
+          </div>
+        </div>
+        <button onclick="irACotizador('xv')" class="shrink-0 text-xs font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-4">
+          Calcular en cotizador →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GALERÍA REAL DE RESULTADOS ==================== -->
+  <section id="galeria" class="py-14 px-4 border-t border-white/10">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">Evidencia en Pista</span>
+          <h2 class="font-serif-display text-2xl sm:text-4xl font-bold text-white mt-1">
+            Lo que logran nuestros alumnos
+          </h2>
+          <p class="text-zinc-400 text-sm mt-1">
+            Presentaciones reales, ensayos y efectos en escena montados por nuestro equipo.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filtrarGaleria('Todas')" class="gal-filter px-3.5 py-1.5 rounded-full text-xs font-medium bg-amber-400 text-zinc-950">Todas</button>
+          <button onclick="filtrarGaleria('XV Años')" class="gal-filter px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-zinc-300 border border-white/10">XV Años</button>
+          <button onclick="filtrarGaleria('Bodas')" class="gal-filter px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-zinc-300 border border-white/10">Bodas</button>
+          <button onclick="filtrarGaleria('Escuelas')" class="gal-filter px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-zinc-300 border border-white/10">Escuelas</button>
+        </div>
+      </div>
+
+      <div id="grid-galeria" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Se llena dinámicamente desde Supabase o ejemplos iniciales -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== COTIZADOR INTERACTIVO DIRECTO ==================== -->
+  <section id="cotizador" class="py-14 px-4 border-t border-white/10 bg-[#0c0c12]">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">Presupuesto Personalizado</span>
+        <h2 class="font-serif-display text-2xl sm:text-4xl font-bold text-white mt-2">
+          Arma tu cotización y envíala por WhatsApp
+        </h2>
+        <p class="text-zinc-400 text-sm mt-2">
+          Selecciona lo que necesitas, agrega los datos de tu evento y recibe atención inmediata.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Panel izquierdo: Configuración -->
+        <div class="lg:col-span-7 glow-card rounded-3xl p-5 sm:p-7 space-y-6">
+          <!-- Tipo de evento en cotizador -->
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-2">1. Tipo de Evento</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="setCotizadorTipo('xv')" id="cot-tipo-xv"
+                      class="cot-tipo-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 text-zinc-950">
+                XV Años
+              </button>
+              <button type="button" onclick="setCotizadorTipo('boda')" id="cot-tipo-boda"
+                      class="cot-tipo-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-zinc-300 border border-white/10">
+                Boda
+              </button>
+              <button type="button" onclick="setCotizadorTipo('escolar')" id="cot-tipo-escolar"
+                      class="cot-tipo-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-zinc-300 border border-white/10">
+                Escolar / Grupo
+              </button>
+            </div>
+          </div>
+
+          <!-- Opciones dinámicas según tipo -->
+          <div id="cotizador-opciones" class="space-y-5"></div>
+
+          <!-- Datos del cliente para WhatsApp -->
+          <div class="pt-4 border-t border-white/10 space-y-3">
+            <label class="block text-xs uppercase tracking-wider text-zinc-400 font-semibold">Datos de tu Evento</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="cli-nombre" placeholder="Tu nombre *"
+                     class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400" />
+              <input type="date" id="cli-fecha"
+                     class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400" />
+            </div>
+            <input type="text" id="cli-lugar" placeholder="Salón, colonia o ciudad (Ej. Xalapa, Salón Ghal)"
+                   class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400" />
+            <select id="cli-ensayo"
+                    class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400">
+              <option value="Ensayos a domicilio / salón propio (Sin costo extra)">Ensayos a domicilio / salón propio (Sin costo extra)</option>
+              <option value="Requiero estudio de baile (Cotizar renta según ensayos)">Requiero estudio de baile (Cotizar renta según ensayos)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Panel derecho: Resumen en vivo -->
+        <div class="lg:col-span-5 glow-card glow-card-featured rounded-3xl p-5 sm:p-7 lg:sticky lg:top-24">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <div>
+              <span class="text-xs uppercase tracking-wider text-amber-400 font-semibold">Resumen Estimado</span>
+              <h3 id="resumen-titulo" class="font-serif-display text-xl font-bold text-white mt-0.5">XV Años a la Medida</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              MXN
+            </span>
+          </div>
+
+          <ul id="resumen-lista" class="my-5 space-y-2.5 text-sm text-zinc-300 max-h-64 overflow-y-auto pr-1">
+            <!-- Desglose en vivo -->
+          </ul>
+
+          <div class="border-t border-white/10 pt-4">
+            <div class="flex items-baseline justify-between">
+              <span class="text-zinc-400 text-sm">Inversión estimada:</span>
+              <span id="resumen-total" class="font-serif-display text-3xl font-bold text-amber-300">$0</span>
+            </div>
+            <p id="resumen-sesiones-nota" class="text-xs text-zinc-400 mt-1">
+              Incluye planeación musical y sesiones especificadas.
+            </p>
+          </div>
+
+          <button onclick="enviarWhatsApp()"
+                  class="mt-6 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:brightness-110 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-xl shadow-emerald-600/20 transition">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            Enviar Cotización por WhatsApp
+          </button>
+          <p class="text-[11px] text-center text-zinc-500 mt-2.5">
+            Se abrirá WhatsApp directo al <span class="text-zinc-300 font-medium">228 145 6997</span> con tu desglose listo.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-white/10 py-8 px-4 text-center text-xs text-zinc-500">
+    <p class="text-zinc-300 font-semibold">Precision Dance Studio • Xalapa, Veracruz</p>
+    <p class="mt-1">Coreografías para XV Años, Bodas, Eventos Escolares y Shows Especiales • WhatsApp: 228 145 6997</p>
+  </footer>
+
+  <!-- ==================== MODAL ADMINISTRADOR (SUPABASE) ==================== -->
+  <div id="modal-admin" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-4xl mx-auto bg-[#12121a] border border-amber-400/30 rounded-3xl p-5 sm:p-7 my-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <div>
+          <span class="text-[11px] uppercase tracking-widest text-amber-400 font-bold">Panel de Control en Línea</span>
+          <h3 class="font-serif-display text-xl sm:text-2xl font-bold text-white">Administrador Precision Dance Studio</h3>
+        </div>
+        <button onclick="cerrarAdmin()" class="p-2 rounded-xl bg-white/5 text-zinc-400 hover:text-white">✕</button>
+      </div>
+
+      <!-- Login PIN -->
+      <div id="admin-login-box" class="py-8 max-w-sm mx-auto text-center space-y-4">
+        <p class="text-sm text-zinc-300">Ingresa el PIN de administrador para editar precios, sesiones y galería.</p>
+        <input type="password" id="admin-pin-input" placeholder="PIN (por defecto: 2026)"
+               class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-center text-white tracking-widest focus:outline-none focus:border-amber-400" />
+        <button onclick="verificarPin()" class="w-full py-3 rounded-xl bg-amber-400 text-zinc-950 font-bold text-sm">
+          Entrar al Panel
+        </button>
+        <p id="admin-status-db" class="text-[11px] text-zinc-500"></p>
+      </div>
+
+      <!-- Contenido del Administrador -->
+      <div id="admin-panel-content" class="hidden space-y-6 mt-5">
+        <!-- Navegación Admin -->
+        <div class="flex flex-wrap gap-2 border-b border-white/10 pb-4">
+          <button onclick="adminTab('precios')" id="adm-btn-precios" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-400 text-zinc-950">
+            1. Precios y Sesiones
+          </button>
+          <button onclick="adminTab('galeria')" id="adm-btn-galeria" class="px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-zinc-300">
+            2. Subir Fotos Reales
+          </button>
+          <button onclick="adminTab('ajustes')" id="adm-btn-ajustes" class="px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-zinc-300">
+            3. WhatsApp y PIN
+          </button>
+        </div>
+
+        <!-- TAB 1: PRECIOS Y SESIONES -->
+        <div id="adm-sec-precios" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <p class="text-xs text-zinc-400">Modifica cualquier tarifa, título o cantidad de sesiones incluidas por contrato y presiona Guardar.</p>
+            <button onclick="guardarTodosServicios()" id="btn-guardar-servicios"
+                    class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs shadow-lg">
+              Guardar Cambios
+            </button>
+          </div>
+          <div id="admin-lista-servicios" class="space-y-3 max-h-[55vh] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- TAB 2: SUBIR FOTOS A GALERÍA -->
+        <div id="adm-sec-galeria" class="hidden space-y-5">
+          <div class="rounded-2xl bg-black/40 border border-white/10 p-4 space-y-3">
+            <h4 class="text-sm font-bold text-white">Agregar nueva fotografía de evidencia</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input type="text" id="gal-nuevo-titulo" placeholder="Título (Ej. Vals XV Años Salón Ghal)"
+                     class="px-3.5 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white" />
+              <select id="gal-nueva-cat" class="px-3.5 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white">
+                <option value="XV Años">XV Años</option>
+                <option value="Bodas">Bodas</option>
+                <option value="Escuelas">Escuelas</option>
+              </select>
+              <input type="file" id="gal-nuevo-archivo" accept="image/*"
+                     class="text-xs text-zinc-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-amber-400 file:text-zinc-950 file:font-semibold" />
+            </div>
+            <button onclick="subirFotoGaleria()" id="btn-subir-foto"
+                    class="px-5 py-2.5 rounded-xl bg-amber-400 text-zinc-950 font-bold text-xs">
+              Subir Imagen a la Galería
+            </button>
+          </div>
+
+          <div id="admin-lista-galeria" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- TAB 3: AJUSTES GENERALES -->
+        <div id="adm-sec-ajustes" class="hidden space-y-4 max-w-md">
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Número de WhatsApp (con código país 52)</label>
+            <input type="text" id="cfg-whatsapp" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Nota sobre estudio / ensayos</label>
+            <textarea id="cfg-nota" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Nuevo PIN de Administrador</label>
+            <input type="text" id="cfg-pin" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white" />
+          </div>
+          <button onclick="guardarConfigGeneral()" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-zinc-950 font-bold text-xs">
+            Actualizar Configuración
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LÓGICA JAVASCRIPT + SUPABASE ==================== -->
+  <script>
+    // 1. CONFIGURACIÓN SUPABASE
+    // Pega aquí tu Project URL de Supabase (Project Settings -> Data API -> Project URL)
+    const SUPABASE_URL = 'https://TU-PROYECTO.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_on1rkqvAIhSQonTODdk5fA_qTpEo_8H';
+
+    const supabaseClient = (SUPABASE_URL.includes('TU-PROYECTO'))
+      ? null
+      : window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // 2. ESTADO INICIAL (Respaldo inmediato mientras conecta o si no hay internet)
+    let configApp = {
+      whatsapp: '522281456997',
+      admin_pin: '2026',
+      estudio_nota: 'Ensayos a domicilio o en salón sin costo extra. Renta de estudio climatizado disponible según cantidad de ensayos.'
+    };
+
+    let servicios = [
+      { id: 'xv_esencial', categoria: 'xv_paquete', titulo: 'Paquete Esencial', subtitulo: '1 Coreografía (Vals principal) + Edición y remix de música', precio: 2700, unidad: 'Paquete', sesiones: '8 sesiones de ensayo (1 hr c/u)', destacado: false, orden: 1 },
+      { id: 'xv_tradicional', categoria: 'xv_paquete', titulo: 'Paquete Tradicional', subtitulo: '2 Coreografías (Vals + Baile sorpresa) + Remix + 2 Bengalas o Confeti', precio: 5400, unidad: 'Paquete', sesiones: '14 sesiones de ensayo (1 hr c/u)', destacado: true, orden: 2 },
+      { id: 'xv_estelar', categoria: 'xv_paquete', titulo: 'Paquete Estelar Show', subtitulo: '3 Coreografías + 4 Bailarines pro + Círculo de fuego o Telas + Marco corazón', precio: 13500, unidad: 'Paquete', sesiones: '20 sesiones de ensayo (1 hr c/u)', destacado: false, orden: 3 },
+
+      { id: 'xv_coreo_extra', categoria: 'xv_extra', titulo: 'Coreografía individual', subtitulo: 'Montaje personalizado (Vals, sorpresa, moderno o familiar)', precio: 2500, unidad: 'C/U', sesiones: '8 sesiones incluidas', destacado: false, orden: 10 },
+      { id: 'xv_bailarin', categoria: 'xv_extra', titulo: 'Bailarín / Chambelán Pro', subtitulo: 'Bailarín profesional de la academia para acompañar el baile', precio: 1000, unidad: 'C/U', sesiones: 'Incluye ensayos generales', destacado: false, orden: 11 },
+      { id: 'xv_confeti', categoria: 'xv_extra', titulo: 'Cañón de Confeti', subtitulo: 'Disparo sincronizado con el clímax musical', precio: 250, unidad: 'C/U', sesiones: 'Operación en evento', destacado: false, orden: 12 },
+      { id: 'xv_bengala', categoria: 'xv_extra', titulo: 'Pirotecnia / Bengala fría', subtitulo: 'Chispero seguro para interiores y exteriores', precio: 150, unidad: 'C/U', sesiones: 'Operación en evento', destacado: false, orden: 13 },
+      { id: 'xv_telas', categoria: 'xv_extra', titulo: 'Show de Telas Aéreas', subtitulo: 'Acrobacia artística en telas para entrada o intermedio', precio: 1000, unidad: 'C/U', sesiones: 'Montaje y ejecución', destacado: false, orden: 14 },
+      { id: 'xv_fuego', categoria: 'xv_extra', titulo: 'Círculo de Fuego', subtitulo: 'Espectáculo visual de alto impacto alrededor de la pista', precio: 1200, unidad: 'C/U', sesiones: 'Operación con seguridad', destacado: false, orden: 15 },
+      { id: 'xv_corazon', categoria: 'xv_extra', titulo: 'Marco de Corazón Iluminado', subtitulo: 'Escenografía luminosa para entrada triunfal y sesión de fotos', precio: 2000, unidad: 'Evento', sesiones: 'Renta durante el evento', destacado: false, orden: 16 },
+      { id: 'xv_remix', categoria: 'xv_extra', titulo: 'Remix / Edición Musical', subtitulo: 'Mezcla profesional de canciones y efectos ($200 a $500)', precio: 350, unidad: 'C/U', sesiones: 'Entrega digital previa', destacado: false, orden: 17 },
+
+      { id: 'boda_vals', categoria: 'boda', titulo: 'Vals Tradicional o Moderno', subtitulo: 'Montaje exclusivo para los novios (pista máx. 4:30 min)', precio: 3000, unidad: 'Evento', sesiones: '6 sesiones personalizadas', destacado: false, orden: 20 },
+      { id: 'boda_especial', categoria: 'boda', titulo: 'Coreografía Especial / Sorpresa', subtitulo: 'Diversos géneros: salsa, cumbia, bachata o pop (máx. 4:30 min)', precio: 2500, unidad: 'Evento', sesiones: '6 sesiones personalizadas', destacado: false, orden: 21 },
+      { id: 'boda_cortejo', categoria: 'boda', titulo: 'Show Grupal Novios + Cortejo', subtitulo: 'Novios junto con damas de compañía y best men (máx. 4:30 min)', precio: 4500, unidad: 'Evento', sesiones: '8 sesiones grupales', destacado: true, orden: 22 },
+
+      { id: 'esc_2_5', categoria: 'escolar', titulo: 'Grupo de 2 a 5 Integrantes', subtitulo: 'Montaje completo (máx. 5:00 min) + Remix musical incluido', precio: 3000, unidad: 'Proyecto', sesiones: '8 sesiones de montaje', destacado: false, orden: 30 },
+      { id: 'esc_6_12', categoria: 'escolar', titulo: 'Grupo de 6 a 12 Integrantes', subtitulo: 'Montaje completo (máx. 5:00 min) + Remix musical incluido', precio: 4200, unidad: 'Proyecto', sesiones: '10 sesiones de montaje', destacado: true, orden: 31 },
+      { id: 'esc_13_20', categoria: 'escolar', titulo: 'Grupo de 13 a 20 Integrantes', subtitulo: 'Montaje completo (máx. 5:00 min) + Remix musical incluido', precio: 5000, unidad: 'Proyecto', sesiones: '12 sesiones de montaje', destacado: false, orden: 32 },
+      { id: 'esc_21_30', categoria: 'escolar', titulo: 'Grupo de 21 a 30 Integrantes', subtitulo: 'Tarifa por hora de ensayo + Remix musical incluido', precio: 220, unidad: 'Por hora', sesiones: 'Sesiones según calendario', destacado: false, orden: 33 },
+      { id: 'esc_31_40', categoria: 'escolar', titulo: 'Grupo de 31 a 40 Integrantes', subtitulo: 'Tarifa por hora de ensayo + Remix musical incluido', precio: 250, unidad: 'Por hora', sesiones: 'Sesiones según calendario', destacado: false, orden: 34 },
+      { id: 'esc_41_60', categoria: 'escolar', titulo: 'Grupo de 41 a 60 Integrantes', subtitulo: 'Tarifa por hora de ensayo + Remix musical incluido', precio: 300, unidad: 'Por hora', sesiones: 'Sesiones según calendario', destacado: false, orden: 35 }
+    ];
+
+    let galeriaItems = [
+      { id: 'demo1', titulo: 'Vals Principal & Chisperos en Pista', categoria: 'XV Años', imagen_url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80' },
+      { id: 'demo2', titulo: 'Primer Baile de Novios', categoria: 'Bodas', imagen_url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80' },
+      { id: 'demo3', titulo: 'Coreografía Grupal Interescolar', categoria: 'Escuelas', imagen_url: 'https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=900&q=80' }
+    ];
+
+    let tabActual = 'xv';
+    let filtroGalActual = 'Todas';
+    let cotTipoActual = 'xv';
+
+    // Estado del cotizador
+    let cotState = {
+      xvCoreos: 1,
+      xvBailarines: 0,
+      xvExtras: {},
+      bodaId: 'boda_vals',
+      escolarId: 'esc_6_12',
+      escolarHoras: 10
+    };
+
+    // 3. SINCRONIZACIÓN CON SUPABASE
+    async function cargarDesdeSupabase() {
+      if (!supabaseClient) return;
+      try {
+        const [{ data: cfg }, { data: srvs }, { data: gals }] = await Promise.all([
+          supabaseClient.from('pds_config').select('*').eq('id', 1).single(),
+          supabaseClient.from('pds_servicios').select('*').order('orden', { ascending: true }),
+          supabaseClient.from('pds_galeria').select('*').order('created_at', { ascending: false })
+        ]);
+        if (cfg) configApp = cfg;
+        if (srvs && srvs.length > 0) servicios = srvs;
+        if (gals && gals.length > 0) galeriaItems = gals;
+      } catch (e) {
+        console.warn('Usando datos locales de respaldo:', e);
+      }
+      renderTodo();
+    }
+
+    function renderTodo() {
+      document.getElementById('texto-nota-estudio').textContent = configApp.estudio_nota;
+      cambiarTab(tabActual);
+      renderGaleria();
+      renderCotizadorOpciones();
+    }
+
+    // 4. SALTO DIRECTO AL COTIZADOR (SIN BARRIDO DE SCROLL FEO)
+    function irACotizador(tipo, servicioId = null) {
+      if (tipo) setCotizadorTipo(tipo);
+      if (servicioId) {
+        if (tipo === 'boda') cotState.bodaId = servicioId;
+        if (tipo === 'escolar') cotState.escolarId = servicioId;
+        if (servicioId === 'xv_esencial') { cotState.xvCoreos = 1; cotState.xvBailarines = 0; cotState.xvExtras = { xv_remix: true }; }
+        if (servicioId === 'xv_tradicional') { cotState.xvCoreos = 2; cotState.xvBailarines = 0; cotState.xvExtras = { xv_remix: true, xv_bengala: true }; }
+        if (servicioId === 'xv_estelar') { cotState.xvCoreos = 3; cotState.xvBailarines = 4; cotState.xvExtras = { xv_fuego: true, xv_corazon: true }; }
+        renderCotizadorOpciones();
+      }
+      const el = document.getElementById('cotizador');
+      const y = el.getBoundingClientRect().top + window.scrollY - 72;
+      window.scrollTo({ top: y, behavior: 'instant' });
+    }
+
+    // 5. RENDERIZADO DE SERVICIOS Y TARIFAS
+    function cambiarTab(tab) {
+      tabActual = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.className = 'tab-btn px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white/5 text-zinc-300 border border-white/10 hover:border-amber-400/40';
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tab}`);
+      if (activeBtn) {
+        activeBtn.className = 'tab-btn px-5 py-2.5 rounded-full text-sm font-semibold transition bg-amber-400 text-zinc-950 shadow-lg shadow-amber-500/20';
+      }
+
+      const cont = document.getElementById('contenedor-servicios');
+      if (tab === 'xv') {
+        const paquetes = servicios.filter(s => s.categoria === 'xv_paquete');
+        const extras = servicios.filter(s => s.categoria === 'xv_extra');
+        cont.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            ${paquetes.map(p => tarjetaServicioHTML(p, 'xv')).join('')}
+          </div>
+          <div class="mt-10">
+            <h3 class="font-serif-display text-xl font-bold text-white mb-4">Armado a la Carta y Efectos Especiales</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              ${extras.map(ex => `
+                <div class="glow-card rounded-2xl p-4 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-start justify-between gap-2">
+                      <h4 class="font-semibold text-white text-sm">${ex.titulo}</h4>
+                      <span class="text-amber-300 font-bold text-sm shrink-0">$${Number(ex.precio).toLocaleString()}</span>
+                    </div>
+                    <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">${ex.subtitulo}</p>
+                  </div>
+                  <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] text-zinc-400">
+                    <span>${ex.sesiones}</span>
+                    <span class="uppercase text-amber-400/80 font-semibold">${ex.unidad}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        const lista = servicios.filter(s => s.categoria === tab);
+        cont.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            ${lista.map(item => tarjetaServicioHTML(item, tab)).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function tarjetaServicioHTML(item, tipo) {
+      return `
+        <div class="glow-card ${item.destacado ? 'glow-card-featured' : ''} rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                ${item.sesiones}
+              </span>
+              ${item.destacado ? '<span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">★ Más pedido</span>' : ''}
+            </div>
+            <h3 class="font-serif-display text-xl font-bold text-white">${item.titulo}</h3>
+            <p class="text-zinc-400 text-sm mt-2 leading-relaxed">${item.subtitulo}</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10">
+            <div class="flex items-baseline gap-1.5">
+              <span class="font-serif-display text-3xl font-bold text-white">$${Number(item.precio).toLocaleString()}</span>
+              <span class="text-xs text-zinc-400">/ ${item.unidad}</span>
+            </div>
+            <button onclick="irACotizador('${tipo}', '${item.id}')"
+                    class="mt-4 w-full py-2.5 rounded-xl text-xs font-bold transition ${item.destacado ? 'bg-amber-400 text-zinc-950 hover:brightness-110' : 'bg-white/10 text-white hover:bg-amber-400 hover:text-zinc-950'}">
+              Seleccionar y Cotizar
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // 6. GALERÍA REAL
+    function filtrarGaleria(cat) {
+      filtroGalActual = cat;
+      document.querySelectorAll('.gal-filter').forEach(b => {
+        b.className = b.textContent.trim() === cat
+          ? 'gal-filter px-3.5 py-1.5 rounded-full text-xs font-medium bg-amber-400 text-zinc-950'
+          : 'gal-filter px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-zinc-300 border border-white/10';
+      });
+      renderGaleria();
+    }
+
+    function renderGaleria() {
+      const filtrados = filtroGalActual === 'Todas'
+        ? galeriaItems
+        : galeriaItems.filter(g => g.categoria === filtroGalActual);
+
+      const grid = document.getElementById('grid-galeria');
+      if (filtrados.length === 0) {
+        grid.innerHTML = `<p class="text-zinc-400 text-sm col-span-full text-center py-8">Aún no hay fotos en esta categoría.</p>`;
+        return;
+      }
+      grid.innerHTML = filtrados.map(g => `
+        <div class="glow-card rounded-2xl overflow-hidden group">
+          <div class="aspect-[4/3] overflow-hidden bg-zinc-900">
+            <img src="${g.imagen_url}" alt="${g.titulo}" loading="lazy"
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          </div>
+          <div class="p-4 flex items-center justify-between gap-2">
+            <h4 class="text-sm font-semibold text-white truncate">${g.titulo}</h4>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-400/15 text-amber-300 border border-amber-400/25">
+              ${g.categoria}
+            </span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 7. COTIZADOR INTERACTIVO
+    function setCotizadorTipo(tipo) {
+      cotTipoActual = tipo;
+      document.querySelectorAll('.cot-tipo-btn').forEach(b => {
+        b.className = 'cot-tipo-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-zinc-300 border border-white/10';
+      });
+      const active = document.getElementById(`cot-tipo-${tipo}`);
+      if (active) active.className = 'cot-tipo-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 text-zinc-950';
+      renderCotizadorOpciones();
+    }
+
+    function getServicio(id) {
+      return servicios.find(s => s.id === id) || { titulo: id, precio: 0, sesiones: '', unidad: '' };
+    }
+
+    function renderCotizadorOpciones() {
+      const box = document.getElementById('cotizador-opciones');
+
+      if (cotTipoActual === 'xv') {
+        const coreoSrv = getServicio('xv_coreo_extra');
+        const bailarinSrv = getServicio('xv_bailarin');
+        const extrasList = servicios.filter(s => s.categoria === 'xv_extra' && s.id !== 'xv_coreo_extra' && s.id !== 'xv_bailarin');
+
+        box.innerHTML = `
+          <div class="flex items-center justify-between p-3.5 rounded-2xl bg-black/40 border border-white/10">
+            <div>
+              <p class="text-sm font-semibold text-white">Coreografías a montar</p>
+              <p class="text-xs text-zinc-400">$${Number(coreoSrv.precio).toLocaleString()} c/u • ${coreoSrv.sesiones}</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="cambiarCantidad('xvCoreos', -1)" class="w-8 h-8 rounded-lg bg-white/10 text-white font-bold">-</button>
+              <span class="font-bold text-amber-300 w-4 text-center">${cotState.xvCoreos}</span>
+              <button type="button" onclick="cambiarCantidad('xvCoreos', 1)" class="w-8 h-8 rounded-lg bg-amber-400 text-zinc-950 font-bold">+</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between p-3.5 rounded-2xl bg-black/40 border border-white/10">
+            <div>
+              <p class="text-sm font-semibold text-white">Bailarines / Chambelanes Pro</p>
+              <p class="text-xs text-zinc-400">$${Number(bailarinSrv.precio).toLocaleString()} c/u • ${bailarinSrv.sesiones}</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="cambiarCantidad('xvBailarines', -1)" class="w-8 h-8 rounded-lg bg-white/10 text-white font-bold">-</button>
+              <span class="font-bold text-amber-300 w-4 text-center">${cotState.xvBailarines}</span>
+              <button type="button" onclick="cambiarCantidad('xvBailarines', 1)" class="w-8 h-8 rounded-lg bg-amber-400 text-zinc-950 font-bold">+</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-2">Efectos Especiales y Música</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${extrasList.map(ex => `
+                <label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-black/40 border ${cotState.xvExtras[ex.id] ? 'border-amber-400/60 bg-amber-400/5' : 'border-white/10'} cursor-pointer">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <input type="checkbox" ${cotState.xvExtras[ex.id] ? 'checked' : ''} onchange="toggleExtra('${ex.id}')"
+                           class="accent-amber-400 w-4 h-4 rounded" />
+                    <span class="text-xs text-white truncate">${ex.titulo}</span>
+                  </div>
+                  <span class="text-xs font-bold text-amber-300 shrink-0">+$${Number(ex.precio).toLocaleString()}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (cotTipoActual === 'boda') {
+        const bodas = servicios.filter(s => s.categoria === 'boda');
+        box.innerHTML = `
+          <div class="space-y-2.5">
+            <label class="block text-xs uppercase tracking-wider text-zinc-400 font-semibold">Elige tu modalidad de Boda</label>
+            ${bodas.map(b => `
+              <label class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-black/40 border ${cotState.bodaId === b.id ? 'border-amber-400 bg-amber-400/5' : 'border-white/10'} cursor-pointer">
+                <div class="flex items-start gap-3">
+                  <input type="radio" name="boda_opt" ${cotState.bodaId === b.id ? 'checked' : ''} onchange="cotState.bodaId='${b.id}'; renderCotizadorOpciones();"
+                         class="mt-1 accent-amber-400" />
+                  <div>
+                    <p class="text-sm font-semibold text-white">${b.titulo}</p>
+                    <p class="text-xs text-zinc-400">${b.sesiones}</p>
+                  </div>
+                </div>
+                <span class="text-sm font-bold text-amber-300 shrink-0">$${Number(b.precio).toLocaleString()}</span>
+              </label>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        const escolares = servicios.filter(s => s.categoria === 'escolar');
+        const selEsc = getServicio(cotState.escolarId);
+        const esPorHora = selEsc.unidad.toLowerCase().includes('hora');
+        box.innerHTML = `
+          <div class="space-y-3">
+            <label class="block text-xs uppercase tracking-wider text-zinc-400 font-semibold">Cantidad de Integrantes</label>
+            <select onchange="cotState.escolarId=this.value; renderCotizadorOpciones();"
+                    class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-sm text-white">
+              ${escolares.map(e => `
+                <option value="${e.id}" ${cotState.escolarId === e.id ? 'selected' : ''}>
+                  ${e.titulo} — $${Number(e.precio).toLocaleString()} (${e.unidad})
+                </option>
+              `).join('')}
+            </select>
+            ${esPorHora ? `
+              <div class="flex items-center justify-between p-3.5 rounded-2xl bg-black/40 border border-white/10">
+                <div>
+                  <p class="text-sm font-semibold text-white">Horas estimadas de ensayo</p>
+                  <p class="text-xs text-zinc-400">Para grupos de +21 integrantes se cotiza por hora</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <button type="button" onclick="cambiarCantidad('escolarHoras', -1)" class="w-8 h-8 rounded-lg bg-white/10 text-white font-bold">-</button>
+                  <span class="font-bold text-amber-300 w-6 text-center">${cotState.escolarHoras}</span>
+                  <button type="button" onclick="cambiarCantidad('escolarHoras', 1)" class="w-8 h-8 rounded-lg bg-amber-400 text-zinc-950 font-bold">+</button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      actualizarResumen();
+    }
+
+    function cambiarCantidad(campo, delta) {
+      const min = campo === 'xvCoreos' || campo === 'escolarHoras' ? 1 : 0;
+      cotState[campo] = Math.max(min, (cotState[campo] || 0) + delta);
+      renderCotizadorOpciones();
+    }
+
+    function toggleExtra(id) {
+      cotState.xvExtras[id] = !cotState.xvExtras[id];
+      renderCotizadorOpciones();
+    }
+
+    function actualizarResumen() {
+      const lista = document.getElementById('resumen-lista');
+      const totalEl = document.getElementById('resumen-total');
+      const tituloEl = document.getElementById('resumen-titulo');
+      const notaEl = document.getElementById('resumen-sesiones-nota');
+
+      let items = [];
+      let total = 0;
+
+      if (cotTipoActual === 'xv') {
+        tituloEl.textContent = 'XV Años Personalizado';
+        const c = getServicio('xv_coreo_extra');
+        const subC = Number(c.precio) * cotState.xvCoreos;
+        items.push({ txt: `${cotState.xvCoreos}x Coreografía (${c.sesiones})`, val: subC });
+        total += subC;
+
+        if (cotState.xvBailarines > 0) {
+          const b = getServicio('xv_bailarin');
+          const subB = Number(b.precio) * cotState.xvBailarines;
+          items.push({ txt: `${cotState.xvBailarines}x Bailarín / Chambelán Pro`, val: subB });
+          total += subB;
+        }
+
+        Object.keys(cotState.xvExtras).forEach(id => {
+          if (cotState.xvExtras[id]) {
+            const ex = getServicio(id);
+            items.push({ txt: ex.titulo, val: Number(ex.precio) });
+            total += Number(ex.precio);
+          }
+        });
+        notaEl.textContent = `Incluye ${c.sesiones} por coreografía contratada.`;
+      } else if (cotTipoActual === 'boda') {
+        tituloEl.textContent = 'Coreografía de Boda';
+        const b = getServicio(cotState.bodaId);
+        items.push({ txt: `${b.titulo} (${b.sesiones})`, val: Number(b.precio) });
+        total += Number(b.precio);
+        notaEl.textContent = `Incluye: ${b.sesiones}.`;
+      } else {
+        tituloEl.textContent = 'Evento Escolar / Grupo';
+        const e = getServicio(cotState.escolarId);
+        const esHora = e.unidad.toLowerCase().includes('hora');
+        const subE = esHora ? Number(e.precio) * cotState.escolarHoras : Number(e.precio);
+        items.push({ txt: esHora ? `${e.titulo} (${cotState.escolarHoras} hrs)` : `${e.titulo} (${e.sesiones})`, val: subE });
+        total += subE;
+        notaEl.textContent = 'Incluye edición de música y remix necesario para el evento.';
+      }
+
+      lista.innerHTML = items.map(i => `
+        <li class="flex items-start justify-between gap-3">
+          <span>• ${i.txt}</span>
+          <span class="font-semibold text-white shrink-0">$${i.val.toLocaleString()}</span>
+        </li>
+      `).join('');
+
+      totalEl.textContent = `$${total.toLocaleString()}`;
+      return { items, total };
+    }
+
+    function enviarWhatsApp() {
+      const nombre = document.getElementById('cli-nombre').value.trim() || 'Cliente';
+      const fecha = document.getElementById('cli-fecha').value || 'Por definir';
+      const lugar = document.getElementById('cli-lugar').value.trim() || 'Por definir';
+      const ensayo = document.getElementById('cli-ensayo').value;
+      const { items, total } = actualizarResumen();
+
+      const tipoLabel = cotTipoActual === 'xv' ? 'XV Años' : cotTipoActual === 'boda' ? 'Boda' : 'Evento Escolar / Grupo';
+      const detalleTexto = items.map(i => `- ${i.txt}: $${i.val.toLocaleString()}`).join('\n');
+
+      const mensaje = `¡Hola Precision Dance Studio! Me gustaría agendar / confirmar disponibilidad con esta cotización:\n\n` +
+        `*Nombre:* ${nombre}\n` +
+        `*Tipo de evento:* ${tipoLabel}\n` +
+        `*Fecha del evento:* ${fecha}\n` +
+        `*Lugar / Salón:* ${lugar}\n` +
+        `*Modalidad de ensayo:* ${ensayo}\n\n` +
+        `*Desglose seleccionado:*\n${detalleTexto}\n\n` +
+        `*Total estimado:* $${total.toLocaleString()} MXN`;
+
+      const tel = configApp.whatsapp.replace(/\D/g, '');
+      const url = `https://wa.me/${tel}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, '_blank');
+    }
+
+    // 8. PANEL ADMINISTRADOR
+    function abrirAdmin() {
+      document.getElementById('modal-admin').classList.remove('hidden');
+      document.getElementById('admin-status-db').textContent = supabaseClient
+        ? '● Conectado en vivo a Supabase (tablas pds_*)'
+        : '● Modo local (pega tu SUPABASE_URL en el código para guardar en la nube)';
+    }
+
+    function cerrarAdmin() {
+      document.getElementById('modal-admin').classList.add('hidden');
+    }
+
+    function verificarPin() {
+      const pin = document.getElementById('admin-pin-input').value.trim();
+      if (pin === configApp.admin_pin) {
+        document.getElementById('admin-login-box').classList.add('hidden');
+        document.getElementById('admin-panel-content').classList.remove('hidden');
+        renderAdminServicios();
+        renderAdminGaleria();
+        document.getElementById('cfg-whatsapp').value = configApp.whatsapp;
+        document.getElementById('cfg-nota').value = configApp.estudio_nota;
+        document.getElementById('cfg-pin').value = configApp.admin_pin;
+      } else {
+        alert('PIN incorrecto.');
+      }
+    }
+
+    function adminTab(tab) {
+      ['precios', 'galeria', 'ajustes'].forEach(t => {
+        document.getElementById(`adm-sec-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`adm-btn-${t}`).className = t === tab
+          ? 'px-4 py-2 rounded-xl text-xs font-bold bg-amber-400 text-zinc-950'
+          : 'px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-zinc-300';
+      });
+    }
+
+    function renderAdminServicios() {
+      const cont = document.getElementById('admin-lista-servicios');
+      cont.innerHTML = servicios.map((s, idx) => `
+        <div class="p-3.5 rounded-2xl bg-black/50 border border-white/10 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+          <div class="sm:col-span-4">
+            <span class="text-[10px] uppercase text-amber-400 font-bold">${s.categoria}</span>
+            <input type="text" data-idx="${idx}" data-field="titulo" value="${s.titulo}"
+                   class="adm-srv-input w-full mt-0.5 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/10 text-xs text-white font-semibold" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-[10px] text-zinc-400">Sesiones / Contrato</label>
+            <input type="text" data-idx="${idx}" data-field="sesiones" value="${s.sesiones}"
+                   class="adm-srv-input w-full mt-0.5 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/10 text-xs text-emerald-300" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[10px] text-zinc-400">Precio ($ MXN)</label>
+            <input type="number" data-idx="${idx}" data-field="precio" value="${s.precio}"
+                   class="adm-srv-input w-full mt-0.5 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/10 text-xs text-amber-300 font-bold" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-[10px] text-zinc-400">Descripción breve</label>
+            <input type="text" data-idx="${idx}" data-field="subtitulo" value="${s.subtitulo}"
+                   class="adm-srv-input w-full mt-0.5 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/10 text-xs text-zinc-300" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function guardarTodosServicios() {
+      const btn = document.getElementById('btn-guardar-servicios');
+      btn.textContent = 'Guardando...';
+      document.querySelectorAll('.adm-srv-input').forEach(inp => {
+        const idx = Number(inp.dataset.idx);
+        const field = inp.dataset.field;
+        servicios[idx][field] = field === 'precio' ? Number(inp.value) : inp.value;
+      });
+
+      if (supabaseClient) {
+        const { error } = await supabaseClient.from('pds_servicios').upsert(servicios);
+        if (error) {
+          alert('Error al guardar en Supabase: ' + error.message);
+          btn.textContent = 'Guardar Cambios';
+          return;
+        }
+      }
+      renderTodo();
+      btn.textContent = '✓ ¡Guardado!';
+      setTimeout(() => { btn.textContent = 'Guardar Cambios'; }, 2000);
+    }
+
+    function renderAdminGaleria() {
+      const cont = document.getElementById('admin-lista-galeria');
+      cont.innerHTML = galeriaItems.map(g => `
+        <div class="rounded-xl bg-black/50 border border-white/10 overflow-hidden">
+          <img src="${g.imagen_url}" class="w-full h-28 object-cover" />
+          <div class="p-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs text-white font-semibold truncate">${g.titulo}</p>
+              <span class="text-[10px] text-amber-400">${g.categoria}</span>
+            </div>
+            <button onclick="eliminarFotoGaleria('${g.id}')" class="px-2 py-1 rounded bg-red-500/20 text-red-300 text-[10px] hover:bg-red-500 hover:text-white">
+              Borrar
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function subirFotoGaleria() {
+      const titulo = document.getElementById('gal-nuevo-titulo').value.trim();
+      const categoria = document.getElementById('gal-nueva-cat').value;
+      const archivo = document.getElementById('gal-nuevo-archivo').files[0];
+      if (!titulo || !archivo) {
+        alert('Escribe un título y selecciona una imagen.');
+        return;
+      }
+      if (!supabaseClient) {
+        alert('Primero conecta tu SUPABASE_URL en el HTML para subir archivos a la nube.');
+        return;
+      }
+
+      const btn = document.getElementById('btn-subir-foto');
+      btn.textContent = 'Subiendo imagen...';
+
+      const ext = archivo.name.split('.').pop();
+      const fileName = `pds_${Date.now()}.${ext}`;
+
+      const { error: upErr } = await supabaseClient.storage.from('pds_galeria').upload(fileName, archivo);
+      if (upErr) {
+        alert('Error al subir imagen: ' + upErr.message);
+        btn.textContent = 'Subir Imagen a la Galería';
+        return;
+      }
+
+      const { data: pub } = supabaseClient.storage.from('pds_galeria').getPublicUrl(fileName);
+      const { data: inserted, error: insErr } = await supabaseClient
+        .from('pds_galeria')
+        .insert([{ titulo, categoria, imagen_url: pub.publicUrl }])
+        .select();
+
+      if (insErr) {
+        alert('Error al registrar foto: ' + insErr.message);
+      } else if (inserted) {
+        galeriaItems.unshift(inserted[0]);
+        renderGaleria();
+        renderAdminGaleria();
+        document.getElementById('gal-nuevo-titulo').value = '';
+        document.getElementById('gal-nuevo-archivo').value = '';
+      }
+      btn.textContent = 'Subir Imagen a la Galería';
+    }
+
+    async function eliminarFotoGaleria(id) {
+      if (!confirm('¿Eliminar esta imagen de la galería?')) return;
+      if (supabaseClient) {
+        await supabaseClient.from('pds_galeria').delete().eq('id', id);
+      }
+      galeriaItems = galeriaItems.filter(g => g.id !== id);
+      renderGaleria();
+      renderAdminGaleria();
+    }
+
+    async function guardarConfigGeneral() {
+      configApp.whatsapp = document.getElementById('cfg-whatsapp').value.trim();
+      configApp.estudio_nota = document.getElementById('cfg-nota').value.trim();
+      configApp.admin_pin = document.getElementById('cfg-pin').value.trim() || '2026';
+
+      if (supabaseClient) {
+        await supabaseClient.from('pds_config').upsert([{ id: 1, ...configApp }]);
+      }
+      renderTodo();
+      alert('Configuración actualizada correctamente.');
+    }
+
+    // Inicializar al cargar
+    renderTodo();
+    cargarDesdeSupabase();
+  </script>
+</body>
+</html>

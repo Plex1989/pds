@@ -30,26 +30,25 @@
       font-family: 'Playfair Display', serif;
     }
 
-    /* ==================== TARJETA PROTAGONISTA ESTILO PLEX (BACKLIGHT PURO DETRÁS) ==================== */
+    /* ==================== TARJETA PROTAGONISTA ESTILO PLEX (BACKLIGHT SOLO MORADO) ==================== */
     .plex-hero-card {
       position: relative;
-      background: linear-gradient(180deg, #11111b 0%, #09090f 100%);
+      background: linear-gradient(180deg, #101018 0%, #09090e 100%);
       border: 1px solid rgba(168, 85, 247, 0.35);
       box-shadow:
-        0 18px 50px -12px rgba(0, 0, 0, 0.9),
-        0 0 45px -8px rgba(139, 92, 246, 0.35),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+        0 18px 50px -12px rgba(0, 0, 0, 0.92),
+        0 0 42px -10px rgba(147, 51, 234, 0.32),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
       transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
     }
     .plex-hero-card:hover {
       transform: translateY(-3px);
-      border-color: rgba(229, 185, 99, 0.65);
+      border-color: rgba(168, 85, 247, 0.7);
       box-shadow:
-        0 22px 60px -10px rgba(0, 0, 0, 0.95),
-        0 0 65px -6px rgba(168, 85, 247, 0.5),
-        0 0 38px -6px rgba(229, 185, 99, 0.35);
+        0 22px 60px -10px rgba(0, 0, 0, 0.96),
+        0 0 65px -6px rgba(147, 51, 234, 0.55);
     }
-    /* Franja inferior iluminada estilo tarjeta de consola */
+    /* Franja inferior iluminada únicamente en morado */
     .plex-hero-card::after {
       content: "";
       position: absolute;
@@ -57,25 +56,25 @@
       left: 10%;
       right: 10%;
       height: 2px;
-      background: linear-gradient(90deg, transparent, #a855f7, #e5b963, #a855f7, transparent);
-      opacity: 0.85;
+      background: linear-gradient(90deg, transparent, #9333ea, #c084fc, #9333ea, transparent);
+      opacity: 0.9;
     }
 
-    /* Caja negra sólida del logo con backlight real por detrás */
+    /* Caja negra sólida del logo con backlight morado por detrás */
     .logo-stage-box {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    /* El resplandor vive estrictamente detrás (z-index: 0) */
+    /* Resplandor monocromático morado estrictamente detrás (z-index: 0) */
     .logo-stage-backlight {
       position: absolute;
-      inset: 6px;
+      inset: 8px;
       border-radius: 1.25rem;
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.78) 0%, rgba(229, 185, 99, 0.68) 50%, rgba(16, 185, 129, 0.45) 100%);
-      filter: blur(26px);
-      opacity: 0.82;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.95) 0%, rgba(126, 34, 206, 0.75) 55%, rgba(88, 28, 135, 0) 100%);
+      filter: blur(28px);
+      opacity: 0.85;
       z-index: 0;
       transition: all 0.4s ease;
       pointer-events: none;
@@ -83,21 +82,21 @@
     .plex-hero-card:hover .logo-stage-backlight,
     .logo-stage-box:active .logo-stage-backlight {
       inset: -4px;
-      filter: blur(34px);
+      filter: blur(36px);
       opacity: 1;
     }
-    /* Contenedor negro puro al frente (z-index: 1) para que el negro del logo NO se lave */
+    /* Contenedor negro puro al frente (z-index: 1) */
     .logo-solid-frame {
       position: relative;
       z-index: 1;
       background-color: #000000;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(168, 85, 247, 0.25);
       border-radius: 1.15rem;
       overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
     }
 
-    /* Mini backlight para el icono de la barra superior */
+    /* Mini backlight morado para el icono de la barra superior */
     .nav-logo-wrap {
       position: relative;
       display: inline-flex;
@@ -107,9 +106,9 @@
       position: absolute;
       inset: -3px;
       border-radius: 0.65rem;
-      background: linear-gradient(135deg, #a855f7, #e5b963);
+      background: #9333ea;
       filter: blur(8px);
-      opacity: 0.65;
+      opacity: 0.7;
       z-index: 0;
     }
 
@@ -123,7 +122,7 @@
     .glow-card:hover {
       transform: translateY(-2px);
       border-color: rgba(229, 185, 99, 0.5);
-      box-shadow: 0 0 32px -4px rgba(229, 185, 99, 0.28), 0 0 60px -15px rgba(139, 92, 246, 0.25);
+      box-shadow: 0 0 32px -4px rgba(229, 185, 99, 0.25), 0 0 55px -15px rgba(147, 51, 234, 0.25);
     }
     .glow-card-featured {
       border-color: rgba(229, 185, 99, 0.45);
@@ -148,9 +147,9 @@
         <div class="nav-logo-wrap shrink-0">
           <img src="./logo.jpeg" alt="Precision Dance Studio Logo"
                onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='./logo.jpg';}else{this.style.display='none';document.getElementById('logo-fallback-nav').style.display='flex';}"
-               class="relative z-10 h-10 w-10 sm:h-11 sm:w-11 object-contain bg-black rounded-lg border border-white/15" />
+               class="relative z-10 h-10 w-10 sm:h-11 sm:w-11 object-contain bg-black rounded-lg border border-purple-500/30" />
           <div id="logo-fallback-nav" style="display:none;"
-               class="relative z-10 h-10 w-10 sm:h-11 sm:w-11 rounded-lg bg-black border border-amber-400/50 items-center justify-center font-serif-display font-bold text-amber-300 text-base">
+               class="relative z-10 h-10 w-10 sm:h-11 sm:w-11 rounded-lg bg-black border border-purple-500/50 items-center justify-center font-serif-display font-bold text-amber-300 text-base">
             PDSA
           </div>
         </div>
@@ -189,21 +188,21 @@
   <section id="inicio" class="relative pt-7 pb-12 sm:pt-12 sm:pb-20 px-4 overflow-hidden">
     <div class="max-w-5xl mx-auto text-center relative z-10">
 
-      <!-- RECUADRO PROTAGONISTA DEL LOGO (ESTILO PLEX CON BACKLIGHT PURO DETRÁS Y NEGRO SÓLIDO) -->
+      <!-- RECUADRO PROTAGONISTA DEL LOGO (BACKLIGHT SOLO MORADO) -->
       <div class="max-w-xl mx-auto mb-8 sm:mb-10">
         <div class="plex-hero-card rounded-3xl p-4 sm:p-6">
-          <!-- Barra superior de estado tipo consola -->
+          <!-- Barra superior de estado -->
           <div class="flex items-center justify-between mb-3.5 sm:mb-4 px-1">
             <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-400/30 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-purple-200">
               <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
               ACADEMIA OFICIAL • XALAPA
             </span>
-            <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-amber-300/90">
+            <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-purple-300/80">
               ESTUDIO & SHOWS
             </span>
           </div>
 
-          <!-- Escenario del Logo Grande con Negro Sólido y Backlight atrás -->
+          <!-- Escenario del Logo Grande con Negro Sólido y Backlight Morado -->
           <div class="logo-stage-box py-3 sm:py-5 px-2 sm:px-6">
             <div class="logo-stage-backlight"></div>
             <div class="logo-solid-frame w-full max-w-[340px] sm:max-w-[420px] p-4 sm:p-6">
@@ -218,7 +217,7 @@
           </div>
 
           <!-- Pie descriptivo dentro del recuadro -->
-          <div class="mt-3 sm:mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-emerald-400">
+          <div class="mt-3 sm:mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-purple-300">
             <span>● XV AÑOS</span>
             <span class="text-zinc-600">•</span>
             <span>BODAS</span>
@@ -248,7 +247,7 @@
         </a>
       </div>
 
-      <!-- TARJETAS DE BENEFICIOS (100% RESPONSIVAS EN CELULAR) -->
+      <!-- TARJETAS DE BENEFICIOS -->
       <div class="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-4xl mx-auto text-left">
         <div class="glow-card rounded-2xl p-4 flex items-center gap-3.5">
           <div class="h-10 w-10 shrink-0 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300 font-bold text-xs sm:text-sm">
@@ -298,7 +297,6 @@
         </p>
       </div>
 
-      <!-- Pestañas de categorías -->
       <div class="mt-7 grid grid-cols-3 sm:flex sm:justify-center gap-2 sm:gap-3 max-w-md sm:max-w-none mx-auto">
         <button onclick="cambiarTab('xv')" id="tab-btn-xv"
                 class="tab-btn py-2.5 px-2 sm:px-6 rounded-full text-xs sm:text-sm font-semibold transition bg-amber-400 text-zinc-950 shadow-lg shadow-amber-500/20">
@@ -314,10 +312,8 @@
         </button>
       </div>
 
-      <!-- Contenedor dinámico de tarjetas -->
       <div id="contenedor-servicios" class="mt-8 sm:mt-10"></div>
 
-      <!-- Nota aclaratoria sobre ensayos -->
       <div class="mt-8 rounded-2xl bg-white/[0.03] border border-white/10 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div class="flex items-start gap-3">
           <span class="text-amber-400 text-base mt-0.5">✦</span>

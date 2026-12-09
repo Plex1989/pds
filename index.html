@@ -30,7 +30,7 @@
       font-family: 'Playfair Display', serif;
     }
 
-    /* ==================== TARJETA PROTAGONISTA ESTILO PLEX (BACKLIGHT SOLO MORADO) ==================== */
+    /* TARJETA PROTAGONISTA ESTILO PLEX (BACKLIGHT SOLO MORADO) */
     .plex-hero-card {
       position: relative;
       background: linear-gradient(180deg, #101018 0%, #09090e 100%);
@@ -48,7 +48,6 @@
         0 22px 60px -10px rgba(0, 0, 0, 0.96),
         0 0 65px -6px rgba(147, 51, 234, 0.55);
     }
-    /* Franja inferior iluminada únicamente en morado */
     .plex-hero-card::after {
       content: "";
       position: absolute;
@@ -60,14 +59,12 @@
       opacity: 0.9;
     }
 
-    /* Caja negra sólida del logo con backlight morado por detrás */
     .logo-stage-box {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    /* Resplandor monocromático morado estrictamente detrás (z-index: 0) */
     .logo-stage-backlight {
       position: absolute;
       inset: 8px;
@@ -85,7 +82,6 @@
       filter: blur(36px);
       opacity: 1;
     }
-    /* Contenedor negro puro al frente (z-index: 1) */
     .logo-solid-frame {
       position: relative;
       z-index: 1;
@@ -96,7 +92,6 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
     }
 
-    /* Mini backlight morado para el icono de la barra superior */
     .nav-logo-wrap {
       position: relative;
       display: inline-flex;
@@ -112,7 +107,6 @@
       z-index: 0;
     }
 
-    /* Tarjetas generales con Backlight */
     .glow-card {
       position: relative;
       background: linear-gradient(180deg, rgba(22, 22, 32, 0.96) 0%, rgba(13, 13, 19, 0.99) 100%);
@@ -127,6 +121,11 @@
     .glow-card-featured {
       border-color: rgba(229, 185, 99, 0.45);
       box-shadow: 0 0 28px -6px rgba(229, 185, 99, 0.22);
+    }
+
+    .proceso-highlight {
+      border-color: rgba(168, 85, 247, 0.85) !important;
+      box-shadow: 0 0 35px -4px rgba(168, 85, 247, 0.45) !important;
     }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -164,6 +163,7 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-300">
+        <a href="#proceso" class="hover:text-amber-300 transition">¿Cómo Trabajamos?</a>
         <a href="#servicios" class="hover:text-amber-300 transition">Paquetes y Tarifas</a>
         <a href="#galeria" class="hover:text-amber-300 transition">Evidencia en Pista</a>
         <a href="#cotizador" class="hover:text-amber-300 transition">Cotizador</a>
@@ -185,13 +185,12 @@
   </header>
 
   <!-- ==================== HERO SECTION ==================== -->
-  <section id="inicio" class="relative pt-7 pb-12 sm:pt-12 sm:pb-20 px-4 overflow-hidden">
+  <section id="inicio" class="relative pt-7 pb-12 sm:pt-12 sm:pb-16 px-4 overflow-hidden">
     <div class="max-w-5xl mx-auto text-center relative z-10">
 
       <!-- RECUADRO PROTAGONISTA DEL LOGO (BACKLIGHT SOLO MORADO) -->
       <div class="max-w-xl mx-auto mb-8 sm:mb-10">
         <div class="plex-hero-card rounded-3xl p-4 sm:p-6">
-          <!-- Barra superior de estado -->
           <div class="flex items-center justify-between mb-3.5 sm:mb-4 px-1">
             <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-400/30 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-purple-200">
               <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
@@ -202,7 +201,6 @@
             </span>
           </div>
 
-          <!-- Escenario del Logo Grande con Negro Sólido y Backlight Morado -->
           <div class="logo-stage-box py-3 sm:py-5 px-2 sm:px-6">
             <div class="logo-stage-backlight"></div>
             <div class="logo-solid-frame w-full max-w-[340px] sm:max-w-[420px] p-4 sm:p-6">
@@ -216,7 +214,6 @@
             </div>
           </div>
 
-          <!-- Pie descriptivo dentro del recuadro -->
           <div class="mt-3 sm:mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-purple-300">
             <span>● XV AÑOS</span>
             <span class="text-zinc-600">•</span>
@@ -247,39 +244,121 @@
         </a>
       </div>
 
-      <!-- TARJETAS DE BENEFICIOS -->
+      <!-- TARJETAS INTERACTIVAS (AL TOCAR TE LLEVAN A LA EXPLICACIÓN DEL PROCESO) -->
       <div class="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-4xl mx-auto text-left">
-        <div class="glow-card rounded-2xl p-4 flex items-center gap-3.5">
-          <div class="h-10 w-10 shrink-0 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300 font-bold text-xs sm:text-sm">
-            100%
+        <button type="button" onclick="irAProceso('paso-nivel')"
+                class="glow-card rounded-2xl p-4 flex items-center justify-between gap-3 text-left group cursor-pointer">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="h-10 w-10 shrink-0 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300 font-bold text-xs sm:text-sm">
+              100%
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-white font-semibold text-sm leading-snug group-hover:text-amber-300 transition">Adaptado a tu nivel</h3>
+              <p class="text-zinc-400 text-xs mt-0.5 leading-snug">Toca para ver cómo enseñamos →</p>
+            </div>
           </div>
-          <div class="min-w-0">
-            <h3 class="text-white font-semibold text-sm leading-snug">Adaptado a tu nivel</h3>
-            <p class="text-zinc-400 text-xs mt-0.5 leading-snug">Paso a paso aunque nunca hayas bailado.</p>
+        </button>
+
+        <button type="button" onclick="irAProceso('paso-domicilio')"
+                class="glow-card rounded-2xl p-4 flex items-center justify-between gap-3 text-left group cursor-pointer">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="h-10 w-10 shrink-0 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-300">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-white font-semibold text-sm leading-snug group-hover:text-purple-300 transition">Ensayos a domicilio</h3>
+              <p class="text-zinc-400 text-xs mt-0.5 leading-snug">Conoce nuestra dinámica →</p>
+            </div>
           </div>
+        </button>
+
+        <button type="button" onclick="irAProceso('paso-shows')"
+                class="glow-card rounded-2xl p-4 flex items-center justify-between gap-3 text-left group cursor-pointer">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="h-10 w-10 shrink-0 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300 font-bold text-xs sm:text-sm">
+              FX
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-white font-semibold text-sm leading-snug group-hover:text-amber-300 transition">Producción y Shows</h3>
+              <p class="text-zinc-400 text-xs mt-0.5 leading-snug">Mira lo que logras en pista →</p>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECCIÓN EXPLICATIVA: ¿CÓMO FUNCIONA NUESTRO PROCESO? ==================== -->
+  <section id="proceso" class="py-12 sm:py-16 px-4 border-t border-white/10 bg-gradient-to-b from-[#0b0b12] to-[#08080c]">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-purple-300 font-semibold">Paso a Paso Sin Estrés</span>
+        <h2 class="font-serif-display text-2xl sm:text-4xl font-bold text-white mt-1.5">
+          ¿Cómo preparamos tu presentación?
+        </h2>
+        <p class="text-zinc-400 text-xs sm:text-base mt-2 leading-relaxed">
+          No vendemos un espectáculo genérico: diseñamos una coreografía a tu medida para que disfrutes cada segundo en la pista sin nervios.
+        </p>
+      </div>
+
+      <div class="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Paso 1 -->
+        <div id="paso-musica" class="glow-card rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="h-8 w-8 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-300 font-bold text-xs flex items-center justify-center">01</span>
+            <h3 class="font-serif-display text-lg sm:text-xl font-bold text-white">Eliges tu música y estilo</h3>
+          </div>
+          <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+            Nos cuentas qué canciones te emocionan (vals clásico, pop, reggaetón, cumbia, salsa o mezcla sorpresa). Nosotros editamos y mezclamos la pista musical con cortes limpios y efectos de sonido para que tenga la duración perfecta.
+          </p>
         </div>
 
-        <div class="glow-card rounded-2xl p-4 flex items-center gap-3.5">
-          <div class="h-10 w-10 shrink-0 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-300">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-            </svg>
+        <!-- Paso 2 -->
+        <div id="paso-nivel" class="glow-card rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="h-8 w-8 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 font-bold text-xs flex items-center justify-center">02</span>
+            <h3 class="font-serif-display text-lg sm:text-xl font-bold text-white">100% Adaptado a tu nivel</h3>
           </div>
-          <div class="min-w-0">
-            <h3 class="text-white font-semibold text-sm leading-snug">Ensayos a domicilio</h3>
-            <p class="text-zinc-400 text-xs mt-0.5 leading-snug">Vamos a tu casa/salón o usa nuestro estudio.</p>
-          </div>
+          <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+            ¿Nunca has tomado clases de baile? No pasa nada. Creamos movimientos fluidos, elegantes y fáciles de recordar que se ven espectaculares sin exigir acrobacias difíciles. Avanzamos a tu ritmo en cada sesión incluida en tu contrato.
+          </p>
         </div>
 
-        <div class="glow-card rounded-2xl p-4 flex items-center gap-3.5">
-          <div class="h-10 w-10 shrink-0 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300 font-bold text-xs sm:text-sm">
-            FX
+        <!-- Paso 3 -->
+        <div id="paso-domicilio" class="glow-card rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="h-8 w-8 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-300 font-bold text-xs flex items-center justify-center">03</span>
+            <h3 class="font-serif-display text-lg sm:text-xl font-bold text-white">Ensayos donde más te convenga</h3>
           </div>
-          <div class="min-w-0">
-            <h3 class="text-white font-semibold text-sm leading-snug">Producción y Shows</h3>
-            <p class="text-zinc-400 text-xs mt-0.5 leading-snug">Bengalas, confeti, telas, fuego y remix.</p>
-          </div>
+          <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+            Vamos directamente a tu domicilio, terraza o salón de eventos en Xalapa sin costo extra para que practiques con comodidad. Y si prefieres un espacio climatizado con espejos profesionales, también contamos con renta de estudio.
+          </p>
         </div>
+
+        <!-- Paso 4 -->
+        <div id="paso-shows" class="glow-card rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="h-8 w-8 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 font-bold text-xs flex items-center justify-center">04</span>
+            <h3 class="font-serif-display text-lg sm:text-xl font-bold text-white">Producción, bailarines y gran noche</h3>
+          </div>
+          <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+            Si te faltan chambelanes o quieres elevar el impacto visual, sumamos bailarines profesionales de nuestra academia, chisperos fríos, cañones de confeti, telas aéreas, círculo de fuego o marco iluminado. El día del evento coordinamos todo para que tú solo brilles.
+          </p>
+        </div>
+      </div>
+
+      <!-- Llamado directo a cotizar después de entender el proceso -->
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button onclick="irACotizador('xv')"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-zinc-950 font-bold text-sm hover:brightness-110 transition shadow-lg shadow-amber-500/20">
+          Cotizar mi Baile Ahora →
+        </button>
+        <a href="#inicio"
+           class="w-full sm:w-auto text-center px-6 py-3 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm text-zinc-300 hover:text-white transition">
+          ↑ Regresar al inicio
+        </a>
       </div>
     </div>
   </section>
@@ -293,7 +372,7 @@
           Elige tu tipo de evento
         </h2>
         <p class="text-zinc-400 text-xs sm:text-base mt-2 leading-relaxed">
-          Cada contratación especifica claramente las sesiones de ensayo incluidas para que llegues con total seguridad a tu presentación.
+          Selecciona un paquete base para ir al cotizador, revisar su explicación completa y agregar bailarines o efectos especiales si lo deseas.
         </p>
       </div>
 
@@ -325,7 +404,7 @@
           </div>
         </div>
         <button onclick="irACotizador('xv')" class="shrink-0 text-xs font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-4">
-          Calcular en cotizador →
+          Personalizar en cotizador →
         </button>
       </div>
     </div>
@@ -371,7 +450,7 @@
           Arma tu cotización y envíala por WhatsApp
         </h2>
         <p class="text-zinc-400 text-xs sm:text-sm mt-2">
-          Selecciona lo que necesitas, agrega los datos de tu evento y recibe atención inmediata.
+          Ajusta tu paquete base, suma bailarines o efectos especiales y envíalo directo por WhatsApp.
         </p>
       </div>
 
@@ -392,6 +471,17 @@
                       class="cot-tipo-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/5 text-zinc-300 border border-white/10">
                 Escolar
               </button>
+            </div>
+          </div>
+
+          <!-- RECUADRO EXPLICATIVO DINÁMICO DEL PAQUETE/MODALIDAD SELECCIONADA (EDITABLE EN ADMIN) -->
+          <div id="cotizador-explicacion-box" class="rounded-2xl bg-purple-500/10 border border-purple-400/30 p-3.5 sm:p-4">
+            <div class="flex items-start gap-2.5">
+              <span class="text-amber-300 text-sm mt-0.5">✦</span>
+              <div>
+                <h4 id="cot-exp-titulo" class="text-xs sm:text-sm font-bold text-white">¿Qué incluye esta selección?</h4>
+                <p id="cot-exp-texto" class="text-xs text-zinc-300 mt-1 leading-relaxed"></p>
+              </div>
             </div>
           </div>
 
@@ -459,16 +549,27 @@
     <p class="mt-1">Coreografías para XV Años, Bodas, Eventos Escolares y Shows • WhatsApp: 228 145 6997</p>
   </footer>
 
+  <!-- ==================== BOTÓN FLOTANTE SUBIR (ESCRITORIO) ==================== -->
+  <a href="#inicio" title="Subir al inicio"
+     class="hidden lg:flex fixed bottom-6 right-6 z-30 h-11 w-11 rounded-full bg-zinc-900/90 border border-purple-400/40 text-amber-300 items-center justify-center shadow-xl hover:bg-amber-400 hover:text-zinc-950 transition">
+    ↑
+  </a>
+
   <!-- ==================== BARRA FLOTANTE INFERIOR SOLO PARA CELULAR ==================== -->
-  <div class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#0d0d14]/95 backdrop-blur-lg border-t border-amber-400/25 px-4 py-2.5 flex items-center justify-between gap-3">
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#0d0d14]/95 backdrop-blur-lg border-t border-amber-400/25 px-3.5 py-2.5 flex items-center justify-between gap-2">
     <div>
       <span class="block text-[10px] uppercase tracking-wider text-zinc-400">Cotización actual</span>
       <span id="mobile-bar-total" class="font-serif-display text-lg font-bold text-amber-300">$2,700</span>
     </div>
-    <button onclick="irACotizador()"
-            class="px-4 py-2 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-zinc-950 font-bold text-xs shadow-md">
-      Ver / Enviar Cotización
-    </button>
+    <div class="flex items-center gap-2">
+      <a href="#inicio" class="px-3 py-2 rounded-full bg-white/10 text-zinc-200 text-xs font-semibold">
+        ↑ Inicio
+      </a>
+      <button onclick="irACotizador()"
+              class="px-4 py-2 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-zinc-950 font-bold text-xs shadow-md">
+        Cotizar Baile
+      </button>
+    </div>
   </div>
 
   <!-- ==================== MODAL ADMINISTRADOR (SUPABASE) ==================== -->
@@ -498,7 +599,7 @@
       <div id="admin-panel-content" class="hidden space-y-5 mt-4">
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-white/10 pb-3">
           <button onclick="adminTab('precios')" id="adm-btn-precios" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-400 text-zinc-950">
-            1. Precios y Sesiones
+            1. Precios, Sesiones y Textos
           </button>
           <button onclick="adminTab('galeria')" id="adm-btn-galeria" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-white/5 text-zinc-300">
             2. Fotos y Videos
@@ -508,16 +609,16 @@
           </button>
         </div>
 
-        <!-- TAB 1: PRECIOS Y SESIONES -->
+        <!-- TAB 1: PRECIOS, SESIONES Y EXPLICACIONES -->
         <div id="adm-sec-precios" class="space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <p class="text-xs text-zinc-400">Edita tarifas, descripciones o sesiones incluidas y guarda.</p>
+            <p class="text-xs text-zinc-400">Edita tarifas, sesiones incluidas y la explicación que aparece al seleccionar cada paquete.</p>
             <button onclick="guardarTodosServicios()" id="btn-guardar-servicios"
                     class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs shadow-lg">
               Guardar Cambios
             </button>
           </div>
-          <div id="admin-lista-servicios" class="space-y-3 max-h-[58vh] overflow-y-auto pr-1"></div>
+          <div id="admin-lista-servicios" class="space-y-3.5 max-h-[58vh] overflow-y-auto pr-1"></div>
         </div>
 
         <!-- TAB 2: FOTOS Y VIDEOS YOUTUBE -->
@@ -607,32 +708,103 @@
     };
 
     let servicios = [
-      { id: 'xv_esencial', categoria: 'xv_paquete', titulo: 'Paquete Esencial', subtitulo: '1 Coreografía (Vals principal) + Edición y remix de música', precio: 2700, unidad: 'Paquete', sesiones: '8 sesiones de ensayo (1 hr c/u)', destacado: false, orden: 1 },
-      { id: 'xv_tradicional', categoria: 'xv_paquete', titulo: 'Paquete Tradicional', subtitulo: '2 Coreografías (Vals + Baile sorpresa) + Remix + 2 Bengalas o Confeti', precio: 5400, unidad: 'Paquete', sesiones: '14 sesiones de ensayo (1 hr c/u)', destacado: true, orden: 2 },
-      { id: 'xv_estelar', categoria: 'xv_paquete', titulo: 'Paquete Estelar Show', subtitulo: '3 Coreografías + 4 Bailarines pro + Círculo de fuego o Telas + Marco corazón', precio: 13500, unidad: 'Paquete', sesiones: '20 sesiones de ensayo (1 hr c/u)', destacado: false, orden: 3 },
+      {
+        id: 'xv_esencial', categoria: 'xv_paquete', titulo: 'Paquete Esencial',
+        subtitulo: '1 Coreografía (Vals principal) + Edición y remix de música',
+        detalle_cotizador: 'Ideal para un vals principal elegante y bien estructurado. Incluye 8 sesiones de ensayo de 1 hora, diseño de pasos adaptados a tu nivel y la edición/remix profesional de tu canción.',
+        precio: 2700, unidad: 'Paquete', sesiones: '8 sesiones de ensayo (1 hr c/u)', destacado: false, orden: 1
+      },
+      {
+        id: 'xv_tradicional', categoria: 'xv_paquete', titulo: 'Paquete Tradicional',
+        subtitulo: '2 Coreografías (Vals + Baile sorpresa) + Remix + 2 Bengalas o Confeti',
+        detalle_cotizador: 'Nuestro formato estrella: combina tu vals principal con un baile sorpresa moderno. Incluye 14 sesiones de ensayo, remix musical de ambas pistas y 2 efectos de bengala fría o confeti para el clímax.',
+        precio: 5400, unidad: 'Paquete', sesiones: '14 sesiones de ensayo (1 hr c/u)', destacado: true, orden: 2
+      },
+      {
+        id: 'xv_estelar', categoria: 'xv_paquete', titulo: 'Paquete Estelar Show',
+        subtitulo: '3 Coreografías + 4 Bailarines pro + Círculo de fuego o Telas + Marco corazón',
+        detalle_cotizador: 'Producción tipo espectáculo de alto impacto. Incluye 3 coreografías completas, 20 sesiones de ensayo, 4 bailarines profesionales de apoyo, show de fuego o telas aéreas y marco de corazón iluminado.',
+        precio: 13500, unidad: 'Paquete', sesiones: '20 sesiones de ensayo (1 hr c/u)', destacado: false, orden: 3
+      },
 
-      { id: 'xv_coreo_extra', categoria: 'xv_extra', titulo: 'Coreografía individual', subtitulo: 'Montaje personalizado (Vals, sorpresa, moderno o familiar)', precio: 2500, unidad: 'C/U', sesiones: '8 sesiones incluidas', destacado: false, orden: 10 },
-      { id: 'xv_bailarin', categoria: 'xv_extra', titulo: 'Bailarín / Chambelán Pro', subtitulo: 'Bailarín profesional de la academia para acompañar el baile', precio: 1000, unidad: 'C/U', sesiones: 'Incluye ensayos generales', destacado: false, orden: 11 },
-      { id: 'xv_confeti', categoria: 'xv_extra', titulo: 'Cañón de Confeti', subtitulo: 'Disparo sincronizado con el clímax musical', precio: 250, unidad: 'C/U', sesiones: 'Operación en evento', destacado: false, orden: 12 },
-      { id: 'xv_bengala', categoria: 'xv_extra', titulo: 'Pirotecnia / Bengala fría', subtitulo: 'Chispero seguro para interiores y exteriores', precio: 150, unidad: 'C/U', sesiones: 'Operación en evento', destacado: false, orden: 13 },
-      { id: 'xv_telas', categoria: 'xv_extra', titulo: 'Show de Telas Aéreas', subtitulo: 'Acrobacia artística en telas para entrada o intermedio', precio: 1000, unidad: 'C/U', sesiones: 'Montaje y ejecución', destacado: false, orden: 14 },
-      { id: 'xv_fuego', categoria: 'xv_extra', titulo: 'Círculo de Fuego', subtitulo: 'Espectáculo visual de alto impacto alrededor de la pista', precio: 1200, unidad: 'C/U', sesiones: 'Operación con seguridad', destacado: false, orden: 15 },
-      { id: 'xv_corazon', categoria: 'xv_extra', titulo: 'Marco de Corazón Iluminado', subtitulo: 'Escenografía luminosa para entrada triunfal y sesión de fotos', precio: 2000, unidad: 'Evento', sesiones: 'Renta durante el evento', destacado: false, orden: 16 },
-      { id: 'xv_remix', categoria: 'xv_extra', titulo: 'Remix / Edición Musical', subtitulo: 'Mezcla profesional de canciones y efectos ($200 a $500)', precio: 350, unidad: 'C/U', sesiones: 'Entrega digital previa', destacado: false, orden: 17 },
+      {
+        id: 'xv_coreo_extra', categoria: 'xv_extra', titulo: 'Coreografía individual',
+        subtitulo: 'Montaje personalizado (Vals, sorpresa, moderno o familiar)',
+        detalle_cotizador: 'Montaje personalizado de una coreografía (vals, baile sorpresa, moderno o familiar) con 8 sesiones de ensayo paso a paso. Puedes sumar bailarines profesionales y efectos especiales abajo.',
+        precio: 2500, unidad: 'C/U', sesiones: '8 sesiones incluidas', destacado: false, orden: 10
+      },
+      {
+        id: 'xv_bailarin', categoria: 'xv_extra', titulo: 'Bailarín / Chambelán Pro',
+        subtitulo: 'Bailarín profesional de la academia para acompañar el baile',
+        detalle_cotizador: 'Bailarín profesional de Precision Dance Studio para acompañar la coreografía y ensayos generales.',
+        precio: 1000, unidad: 'C/U', sesiones: 'Incluye ensayos generales', destacado: false, orden: 11
+      },
+      { id: 'xv_confeti', categoria: 'xv_extra', titulo: 'Cañón de Confeti', subtitulo: 'Disparo sincronizado con el clímax musical', detalle_cotizador: '', precio: 250, unidad: 'C/U', sesiones: 'Operación en evento', destacado: false, orden: 12 },
+      { id: 'xv_bengala', categoria: 'xv_extra', titulo: 'Pirotecnia / Bengala fría', subtitulo: 'Chispero seguro para interiores y exteriores', detalle_cotizador: '', precio: 150, unidad: 'C/U', sesiones: 'Operación en evento', destacado: false, orden: 13 },
+      { id: 'xv_telas', categoria: 'xv_extra', titulo: 'Show de Telas Aéreas', subtitulo: 'Acrobacia artística en telas para entrada o intermedio', detalle_cotizador: '', precio: 1000, unidad: 'C/U', sesiones: 'Montaje y ejecución', destacado: false, orden: 14 },
+      { id: 'xv_fuego', categoria: 'xv_extra', titulo: 'Círculo de Fuego', subtitulo: 'Espectáculo visual de alto impacto alrededor de la pista', detalle_cotizador: '', precio: 1200, unidad: 'C/U', sesiones: 'Operación con seguridad', destacado: false, orden: 15 },
+      { id: 'xv_corazon', categoria: 'xv_extra', titulo: 'Marco de Corazón Iluminado', subtitulo: 'Escenografía luminosa para entrada triunfal y sesión de fotos', detalle_cotizador: '', precio: 2000, unidad: 'Evento', sesiones: 'Renta durante el evento', destacado: false, orden: 16 },
+      { id: 'xv_remix', categoria: 'xv_extra', titulo: 'Remix / Edición Musical', subtitulo: 'Mezcla profesional de canciones y efectos ($200 a $500)', detalle_cotizador: '', precio: 350, unidad: 'C/U', sesiones: 'Entrega digital previa', destacado: false, orden: 17 },
 
-      { id: 'boda_vals', categoria: 'boda', titulo: 'Vals Tradicional o Moderno', subtitulo: 'Montaje exclusivo para los novios (pista máx. 4:30 min)', precio: 3000, unidad: 'Evento', sesiones: '6 sesiones personalizadas', destacado: false, orden: 20 },
-      { id: 'boda_especial', categoria: 'boda', titulo: 'Coreografía Especial / Sorpresa', subtitulo: 'Diversos géneros: salsa, cumbia, bachata o pop (máx. 4:30 min)', precio: 2500, unidad: 'Evento', sesiones: '6 sesiones personalizadas', destacado: false, orden: 21 },
-      { id: 'boda_cortejo', categoria: 'boda', titulo: 'Show Grupal Novios + Cortejo', subtitulo: 'Novios junto con damas de compañía y best men (máx. 4:30 min)', precio: 4500, unidad: 'Evento', sesiones: '8 sesiones grupales', destacado: true, orden: 22 },
+      {
+        id: 'boda_vals', categoria: 'boda', titulo: 'Vals Tradicional o Moderno',
+        subtitulo: 'Montaje exclusivo para los novios (pista máx. 4:30 min)',
+        detalle_cotizador: 'Montaje exclusivo para los novios (pista máx. 4:30 min). Incluye 6 sesiones personalizadas donde pulimos postura, cargadas sencillas, vueltas y cierre fotográfico.',
+        precio: 3000, unidad: 'Evento', sesiones: '6 sesiones personalizadas', destacado: false, orden: 20
+      },
+      {
+        id: 'boda_especial', categoria: 'boda', titulo: 'Coreografía Especial / Sorpresa',
+        subtitulo: 'Diversos géneros: salsa, cumbia, bachata o pop (máx. 4:30 min)',
+        detalle_cotizador: 'Coreografía dinámica en el género que prefieran (salsa, cumbia, bachata, pop o mix divertido, máx. 4:30 min). Incluye 6 sesiones prácticas desde cero.',
+        precio: 2500, unidad: 'Evento', sesiones: '6 sesiones personalizadas', destacado: false, orden: 21
+      },
+      {
+        id: 'boda_cortejo', categoria: 'boda', titulo: 'Show Grupal Novios + Cortejo',
+        subtitulo: 'Novios junto con damas de compañía y best men (máx. 4:30 min)',
+        detalle_cotizador: 'Espectáculo grupal donde participan los novios junto con damas de compañía y best men (máx. 4:30 min). Incluye 8 sesiones grupales de coordinación y transiciones.',
+        precio: 4500, unidad: 'Evento', sesiones: '8 sesiones grupales', destacado: true, orden: 22
+      },
 
-      { id: 'esc_2_5', categoria: 'escolar', titulo: 'Grupo de 2 a 5 Integrantes', subtitulo: 'Montaje completo (máx. 5:00 min) + Remix musical incluido', precio: 3000, unidad: 'Proyecto', sesiones: '8 sesiones de montaje', destacado: false, orden: 30 },
-      { id: 'esc_6_12', categoria: 'escolar', titulo: 'Grupo de 6 a 12 Integrantes', subtitulo: 'Montaje completo (máx. 5:00 min) + Remix musical incluido', precio: 4200, unidad: 'Proyecto', sesiones: '10 sesiones de montaje', destacado: true, orden: 31 },
-      { id: 'esc_13_20', categoria: 'escolar', titulo: 'Grupo de 13 a 20 Integrantes', subtitulo: 'Montaje completo (máx. 5:00 min) + Remix musical incluido', precio: 5000, unidad: 'Proyecto', sesiones: '12 sesiones de montaje', destacado: false, orden: 32 },
-      { id: 'esc_21_30', categoria: 'escolar', titulo: 'Grupo de 21 a 30 Integrantes', subtitulo: 'Tarifa por hora de ensayo + Remix musical incluido', precio: 220, unidad: 'Por hora', sesiones: 'Sesiones según calendario', destacado: false, orden: 33 },
-      { id: 'esc_31_40', categoria: 'escolar', titulo: 'Grupo de 31 a 40 Integrantes', subtitulo: 'Tarifa por hora de ensayo + Remix musical incluido', precio: 250, unidad: 'Por hora', sesiones: 'Sesiones según calendario', destacado: false, orden: 34 },
-      { id: 'esc_41_60', categoria: 'escolar', titulo: 'Grupo de 41 a 60 Integrantes', subtitulo: 'Tarifa por hora de ensayo + Remix musical incluido', precio: 300, unidad: 'Por hora', sesiones: 'Sesiones según calendario', destacado: false, orden: 35 }
+      {
+        id: 'esc_2_5', categoria: 'escolar', titulo: 'Grupo de 2 a 5 Integrantes',
+        subtitulo: 'Montaje completo (máx. 5:00 min) + Remix musical incluido',
+        detalle_cotizador: 'Montaje coreográfico completo para grupos pequeños (2 a 5 integrantes, pista máx. 5:00 min). Incluye 8 sesiones de montaje, limpieza de sincronía y edición/remix musical.',
+        precio: 3000, unidad: 'Proyecto', sesiones: '8 sesiones de montaje', destacado: false, orden: 30
+      },
+      {
+        id: 'esc_6_12', categoria: 'escolar', titulo: 'Grupo de 6 a 12 Integrantes',
+        subtitulo: 'Montaje completo (máx. 5:00 min) + Remix musical incluido',
+        detalle_cotizador: 'Montaje completo para grupos medianos (6 a 12 integrantes, pista máx. 5:00 min). Incluye 10 sesiones de montaje, formación escénica, sincronización grupal y remix musical listo para el evento.',
+        precio: 4200, unidad: 'Proyecto', sesiones: '10 sesiones de montaje', destacado: true, orden: 31
+      },
+      {
+        id: 'esc_13_20', categoria: 'escolar', titulo: 'Grupo de 13 a 20 Integrantes',
+        subtitulo: 'Montaje completo (máx. 5:00 min) + Remix musical incluido',
+        detalle_cotizador: 'Montaje de alto impacto para grupos numerosos (13 a 20 integrantes, pista máx. 5:00 min). Incluye 12 sesiones de montaje, trazos coreográficos en escenario y edición musical.',
+        precio: 5000, unidad: 'Proyecto', sesiones: '12 sesiones de montaje', destacado: false, orden: 32
+      },
+      {
+        id: 'esc_21_30', categoria: 'escolar', titulo: 'Grupo de 21 a 30 Integrantes',
+        subtitulo: 'Tarifa por hora de ensayo + Remix musical incluido',
+        detalle_cotizador: 'Modalidad por hora de ensayo para grupos grandes (21 a 30 integrantes). Incluye dirección coreográfica masiva, trazos escénicos y edición/remix musical del evento.',
+        precio: 220, unidad: 'Por hora', sesiones: 'Sesiones según calendario', destacado: false, orden: 33
+      },
+      {
+        id: 'esc_31_40', categoria: 'escolar', titulo: 'Grupo de 31 a 40 Integrantes',
+        subtitulo: 'Tarifa por hora de ensayo + Remix musical incluido',
+        detalle_cotizador: 'Modalidad por hora de ensayo para tablas rítmicas o grupos de 31 a 40 integrantes. Incluye coordinación por bloques y edición/remix musical.',
+        precio: 250, unidad: 'Por hora', sesiones: 'Sesiones según calendario', destacado: false, orden: 34
+      },
+      {
+        id: 'esc_41_60', categoria: 'escolar', titulo: 'Grupo de 41 a 60 Integrantes',
+        subtitulo: 'Tarifa por hora de ensayo + Remix musical incluido',
+        detalle_cotizador: 'Modalidad por hora de ensayo para presentaciones masivas (41 a 60 integrantes). Incluye dirección coreográfica general y mezcla musical.',
+        precio: 300, unidad: 'Por hora', sesiones: 'Sesiones según calendario', destacado: false, orden: 35
+      }
     ];
 
-    let galeriaItems = [
+    // Fotografías base de evidencia (siempre visibles junto con lo que se suba a Supabase)
+    const fotosBaseDemo = [
       { id: 'demo1', tipo: 'imagen', titulo: 'Vals Principal & Chisperos en Pista', categoria: 'XV Años', imagen_url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80' },
       { id: 'demo2', tipo: 'imagen', titulo: 'Baile Sorpresa con Chambelanes', categoria: 'XV Años', imagen_url: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=1000&q=80' },
       { id: 'demo3', tipo: 'imagen', titulo: 'Primer Baile Romántico de Novios', categoria: 'Bodas', imagen_url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80' },
@@ -641,11 +813,14 @@
       { id: 'demo6', tipo: 'imagen', titulo: 'Montaje Urbano y Escenario', categoria: 'Escuelas', imagen_url: 'https://images.unsplash.com/photo-1535525153412-5a42439a210d?auto=format&fit=crop&w=1000&q=80' }
     ];
 
+    let galeriaItems = [...fotosBaseDemo];
+
     let tabActual = 'xv';
     let filtroGalActual = 'Todas';
     let cotTipoActual = 'xv';
 
     let cotState = {
+      xvPaqueteRef: 'xv_coreo_extra',
       xvCoreos: 1,
       xvBailarines: 0,
       xvExtras: {},
@@ -670,12 +845,23 @@
           supabaseClient.from('pds_galeria').select('*').order('created_at', { ascending: false })
         ]);
         if (cfg) configApp = cfg;
-        if (srvs && srvs.length > 0) servicios = srvs;
+        if (srvs && srvs.length > 0) {
+          servicios = srvs.map(dbItem => {
+            const localFallback = servicios.find(l => l.id === dbItem.id) || {};
+            return {
+              ...localFallback,
+              ...dbItem,
+              detalle_cotizador: dbItem.detalle_cotizador || localFallback.detalle_cotizador || dbItem.subtitulo
+            };
+          });
+        }
         if (gals && gals.length > 0) {
-          galeriaItems = gals.map(item => ({
+          const nubeItems = gals.map(item => ({
             ...item,
             tipo: item.tipo || (item.youtube_id ? 'youtube' : 'imagen')
           }));
+          // Combinamos lo subido en Supabase + las fotos base de muestra para que nunca desaparezcan
+          galeriaItems = [...nubeItems, ...fotosBaseDemo];
         }
       } catch (e) {
         console.warn('Usando datos locales de respaldo:', e);
@@ -690,14 +876,29 @@
       renderCotizadorOpciones();
     }
 
+    // Navegación con resaltado a la explicación del proceso
+    function irAProceso(pasoId) {
+      const el = document.getElementById(pasoId) || document.getElementById('proceso');
+      const y = el.getBoundingClientRect().top + window.scrollY - 82;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+      document.querySelectorAll('#proceso .glow-card').forEach(c => c.classList.remove('proceso-highlight'));
+      if (el && el.classList.contains('glow-card')) {
+        el.classList.add('proceso-highlight');
+        setTimeout(() => el.classList.remove('proceso-highlight'), 2600);
+      }
+    }
+
     function irACotizador(tipo = null, servicioId = null) {
       if (tipo) setCotizadorTipo(tipo);
       if (servicioId) {
         if (tipo === 'boda') cotState.bodaId = servicioId;
         if (tipo === 'escolar') cotState.escolarId = servicioId;
-        if (servicioId === 'xv_esencial') { cotState.xvCoreos = 1; cotState.xvBailarines = 0; cotState.xvExtras = { xv_remix: true }; }
-        if (servicioId === 'xv_tradicional') { cotState.xvCoreos = 2; cotState.xvBailarines = 0; cotState.xvExtras = { xv_remix: true, xv_bengala: true }; }
-        if (servicioId === 'xv_estelar') { cotState.xvCoreos = 3; cotState.xvBailarines = 4; cotState.xvExtras = { xv_fuego: true, xv_corazon: true }; }
+        if (tipo === 'xv') {
+          cotState.xvPaqueteRef = servicioId;
+          if (servicioId === 'xv_esencial') { cotState.xvCoreos = 1; cotState.xvBailarines = 0; cotState.xvExtras = { xv_remix: true }; }
+          if (servicioId === 'xv_tradicional') { cotState.xvCoreos = 2; cotState.xvBailarines = 0; cotState.xvExtras = { xv_remix: true, xv_bengala: true }; }
+          if (servicioId === 'xv_estelar') { cotState.xvCoreos = 3; cotState.xvBailarines = 4; cotState.xvExtras = { xv_fuego: true, xv_corazon: true }; }
+        }
         renderCotizadorOpciones();
       }
       const el = document.getElementById('cotizador');
@@ -770,11 +971,11 @@
           <div class="mt-5 pt-4 border-t border-white/10">
             <div class="flex items-baseline gap-1.5">
               <span class="font-serif-display text-3xl font-bold text-white">$${Number(item.precio).toLocaleString()}</span>
-              <span class="text-xs text-zinc-400">/ ${item.unidad}</span>
+              <span class="text-xs text-zinc-400">/ ${item.unidad} base</span>
             </div>
             <button onclick="irACotizador('${tipo}', '${item.id}')"
-                    class="mt-3.5 w-full py-3 rounded-xl text-xs font-bold transition ${item.destacado ? 'bg-amber-400 text-zinc-950 hover:brightness-110' : 'bg-white/10 text-white hover:bg-amber-400 hover:text-zinc-950'}">
-              Seleccionar y Cotizar
+                    class="mt-3.5 w-full py-3 px-3 rounded-xl text-xs font-bold transition ${item.destacado ? 'bg-amber-400 text-zinc-950 hover:brightness-110' : 'bg-white/10 text-white hover:bg-amber-400 hover:text-zinc-950'}">
+              Personalizar paquete y agregar extras →
             </button>
           </div>
         </div>
@@ -871,13 +1072,19 @@
     }
 
     function getServicio(id) {
-      return servicios.find(s => s.id === id) || { titulo: id, precio: 0, sesiones: '', unidad: '' };
+      return servicios.find(s => s.id === id) || { titulo: id, precio: 0, sesiones: '', unidad: '', detalle_cotizador: '' };
     }
 
     function renderCotizadorOpciones() {
       const box = document.getElementById('cotizador-opciones');
+      const expTitulo = document.getElementById('cot-exp-titulo');
+      const expTexto = document.getElementById('cot-exp-texto');
 
       if (cotTipoActual === 'xv') {
+        const refSrv = getServicio(cotState.xvPaqueteRef || 'xv_coreo_extra');
+        expTitulo.textContent = `${refSrv.titulo} — ¿Qué incluye esta base?`;
+        expTexto.textContent = refSrv.detalle_cotizador || refSrv.subtitulo;
+
         const coreoSrv = getServicio('xv_coreo_extra');
         const bailarinSrv = getServicio('xv_bailarin');
         const extrasList = servicios.filter(s => s.categoria === 'xv_extra' && s.id !== 'xv_coreo_extra' && s.id !== 'xv_bailarin');
@@ -908,7 +1115,7 @@
           </div>
 
           <div>
-            <label class="block text-[11px] uppercase tracking-wider text-zinc-400 font-semibold mb-2">Efectos Especiales y Música</label>
+            <label class="block text-[11px] uppercase tracking-wider text-zinc-400 font-semibold mb-2">Agrega Efectos Especiales y Música</label>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               ${extrasList.map(ex => `
                 <label class="flex items-center justify-between gap-2 p-3 rounded-xl bg-black/40 border ${cotState.xvExtras[ex.id] ? 'border-amber-400/60 bg-amber-400/5' : 'border-white/10'} cursor-pointer">
@@ -925,6 +1132,10 @@
         `;
       } else if (cotTipoActual === 'boda') {
         const bodas = servicios.filter(s => s.categoria === 'boda');
+        const selBoda = getServicio(cotState.bodaId);
+        expTitulo.textContent = `${selBoda.titulo} — ¿A qué se refiere?`;
+        expTexto.textContent = selBoda.detalle_cotizador || selBoda.subtitulo;
+
         box.innerHTML = `
           <div class="space-y-2.5">
             <label class="block text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Elige tu modalidad de Boda</label>
@@ -947,6 +1158,10 @@
         const escolares = servicios.filter(s => s.categoria === 'escolar');
         const selEsc = getServicio(cotState.escolarId);
         const esPorHora = selEsc.unidad.toLowerCase().includes('hora');
+
+        expTitulo.textContent = `${selEsc.titulo} (${selEsc.sesiones})`;
+        expTexto.textContent = selEsc.detalle_cotizador || selEsc.subtitulo;
+
         box.innerHTML = `
           <div class="space-y-3">
             <label class="block text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Cantidad de Integrantes</label>
@@ -981,6 +1196,7 @@
     function cambiarCantidad(campo, delta) {
       const min = campo === 'xvCoreos' || campo === 'escolarHoras' ? 1 : 0;
       cotState[campo] = Math.max(min, (cotState[campo] || 0) + delta);
+      if (campo === 'xvCoreos') cotState.xvPaqueteRef = 'xv_coreo_extra';
       renderCotizadorOpciones();
     }
 
@@ -1113,26 +1329,33 @@
     function renderAdminServicios() {
       const cont = document.getElementById('admin-lista-servicios');
       cont.innerHTML = servicios.map((s, idx) => `
-        <div class="p-3.5 rounded-2xl bg-black/50 border border-white/10 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
-          <div class="sm:col-span-4">
-            <span class="text-[10px] uppercase text-amber-400 font-bold">${s.categoria}</span>
-            <input type="text" data-idx="${idx}" data-field="titulo" value="${s.titulo}"
-                   class="adm-srv-input w-full mt-0.5 px-2.5 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs text-white font-semibold" />
+        <div class="p-3.5 rounded-2xl bg-black/50 border border-white/10 space-y-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+            <div class="sm:col-span-4">
+              <span class="text-[10px] uppercase text-amber-400 font-bold">${s.categoria}</span>
+              <input type="text" data-idx="${idx}" data-field="titulo" value="${s.titulo}"
+                     class="adm-srv-input w-full mt-0.5 px-2.5 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs text-white font-semibold" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-[10px] text-zinc-400">Sesiones / Contrato</label>
+              <input type="text" data-idx="${idx}" data-field="sesiones" value="${s.sesiones}"
+                     class="adm-srv-input w-full mt-0.5 px-2.5 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs text-emerald-300" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[10px] text-zinc-400">Precio ($ MXN)</label>
+              <input type="number" inputmode="numeric" data-idx="${idx}" data-field="precio" value="${s.precio}"
+                     class="adm-srv-input w-full mt-0.5 px-2.5 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs text-amber-300 font-bold" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-[10px] text-zinc-400">Resumen corto tarjeta</label>
+              <input type="text" data-idx="${idx}" data-field="subtitulo" value="${s.subtitulo}"
+                     class="adm-srv-input w-full mt-0.5 px-2.5 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs text-zinc-300" />
+            </div>
           </div>
-          <div class="sm:col-span-3">
-            <label class="block text-[10px] text-zinc-400">Sesiones / Contrato</label>
-            <input type="text" data-idx="${idx}" data-field="sesiones" value="${s.sesiones}"
-                   class="adm-srv-input w-full mt-0.5 px-2.5 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs text-emerald-300" />
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-[10px] text-zinc-400">Precio ($ MXN)</label>
-            <input type="number" inputmode="numeric" data-idx="${idx}" data-field="precio" value="${s.precio}"
-                   class="adm-srv-input w-full mt-0.5 px-2.5 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs text-amber-300 font-bold" />
-          </div>
-          <div class="sm:col-span-3">
-            <label class="block text-[10px] text-zinc-400">Descripción breve</label>
-            <input type="text" data-idx="${idx}" data-field="subtitulo" value="${s.subtitulo}"
-                   class="adm-srv-input w-full mt-0.5 px-2.5 py-2 rounded-lg bg-zinc-900 border border-white/10 text-xs text-zinc-300" />
+          <div>
+            <label class="block text-[10px] text-purple-300">Explicación detallada que aparece en el cotizador (Opcional)</label>
+            <textarea rows="2" data-idx="${idx}" data-field="detalle_cotizador"
+                      class="adm-srv-input w-full mt-0.5 px-2.5 py-1.5 rounded-lg bg-zinc-900/90 border border-purple-500/25 text-xs text-zinc-200">${s.detalle_cotizador || ''}</textarea>
           </div>
         </div>
       `).join('');

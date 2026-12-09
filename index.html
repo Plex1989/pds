@@ -304,7 +304,6 @@
       </div>
 
       <div class="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-        <!-- Paso 1 -->
         <div id="paso-musica" class="glow-card rounded-3xl p-5 sm:p-6">
           <div class="flex items-center gap-3 mb-3">
             <span class="h-8 w-8 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-300 font-bold text-xs flex items-center justify-center">01</span>
@@ -315,7 +314,6 @@
           </p>
         </div>
 
-        <!-- Paso 2 -->
         <div id="paso-nivel" class="glow-card rounded-3xl p-5 sm:p-6">
           <div class="flex items-center gap-3 mb-3">
             <span class="h-8 w-8 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 font-bold text-xs flex items-center justify-center">02</span>
@@ -326,7 +324,6 @@
           </p>
         </div>
 
-        <!-- Paso 3 -->
         <div id="paso-domicilio" class="glow-card rounded-3xl p-5 sm:p-6">
           <div class="flex items-center gap-3 mb-3">
             <span class="h-8 w-8 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-300 font-bold text-xs flex items-center justify-center">03</span>
@@ -337,7 +334,6 @@
           </p>
         </div>
 
-        <!-- Paso 4 -->
         <div id="paso-shows" class="glow-card rounded-3xl p-5 sm:p-6">
           <div class="flex items-center gap-3 mb-3">
             <span class="h-8 w-8 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 font-bold text-xs flex items-center justify-center">04</span>
@@ -349,7 +345,6 @@
         </div>
       </div>
 
-      <!-- Llamado directo a cotizar después de entender el proceso -->
       <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
         <button onclick="irACotizador('xv')"
                 class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-zinc-950 font-bold text-sm hover:brightness-110 transition shadow-lg shadow-amber-500/20">
@@ -474,7 +469,7 @@
             </div>
           </div>
 
-          <!-- RECUADRO EXPLICATIVO DINÁMICO DEL PAQUETE/MODALIDAD SELECCIONADA (EDITABLE EN ADMIN) -->
+          <!-- RECUADRO EXPLICATIVO DINÁMICO DEL PAQUETE/MODALIDAD SELECCIONADA -->
           <div id="cotizador-explicacion-box" class="rounded-2xl bg-purple-500/10 border border-purple-400/30 p-3.5 sm:p-4">
             <div class="flex items-start gap-2.5">
               <span class="text-amber-300 text-sm mt-0.5">✦</span>
@@ -803,7 +798,6 @@
       }
     ];
 
-    // Fotografías base de evidencia (siempre visibles junto con lo que se suba a Supabase)
     const fotosBaseDemo = [
       { id: 'demo1', tipo: 'imagen', titulo: 'Vals Principal & Chisperos en Pista', categoria: 'XV Años', imagen_url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80' },
       { id: 'demo2', tipo: 'imagen', titulo: 'Baile Sorpresa con Chambelanes', categoria: 'XV Años', imagen_url: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=1000&q=80' },
@@ -860,7 +854,6 @@
             ...item,
             tipo: item.tipo || (item.youtube_id ? 'youtube' : 'imagen')
           }));
-          // Combinamos lo subido en Supabase + las fotos base de muestra para que nunca desaparezcan
           galeriaItems = [...nubeItems, ...fotosBaseDemo];
         }
       } catch (e) {
@@ -876,7 +869,6 @@
       renderCotizadorOpciones();
     }
 
-    // Navegación con resaltado a la explicación del proceso
     function irAProceso(pasoId) {
       const el = document.getElementById(pasoId) || document.getElementById('proceso');
       const y = el.getBoundingClientRect().top + window.scrollY - 82;
@@ -886,6 +878,25 @@
         el.classList.add('proceso-highlight');
         setTimeout(() => el.classList.remove('proceso-highlight'), 2600);
       }
+    }
+
+    // Agrega un extra individual directamente desde las tarjetas "Armado a la Carta" y salta al cotizador
+    function agregarExtraYCotizar(extraId) {
+      setCotizadorTipo('xv');
+      cotState.xvPaqueteRef = extraId === 'xv_coreo_extra' || extraId === 'xv_bailarin' ? extraId : 'xv_coreo_extra';
+
+      if (extraId === 'xv_coreo_extra') {
+        cotState.xvCoreos = Math.max(1, cotState.xvCoreos);
+      } else if (extraId === 'xv_bailarin') {
+        cotState.xvBailarines = Math.max(1, cotState.xvBailarines + 1);
+      } else {
+        cotState.xvExtras[extraId] = true;
+      }
+
+      renderCotizadorOpciones();
+      const el = document.getElementById('cotizador');
+      const y = el.getBoundingClientRect().top + window.scrollY - 68;
+      window.scrollTo({ top: y, behavior: 'instant' });
     }
 
     function irACotizador(tipo = null, servicioId = null) {
@@ -925,22 +936,28 @@
             ${paquetes.map(p => tarjetaServicioHTML(p, 'xv')).join('')}
           </div>
           <div class="mt-9">
-            <h3 class="font-serif-display text-lg sm:text-xl font-bold text-white mb-3.5">Armado a la Carta y Efectos Especiales</h3>
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1 mb-3.5">
+              <div>
+                <h3 class="font-serif-display text-lg sm:text-xl font-bold text-white">Armado a la Carta y Efectos Especiales</h3>
+                <p class="text-xs text-zinc-400">Toca cualquier complemento para sumarlo directamente a tu cotización.</p>
+              </div>
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               ${extras.map(ex => `
-                <div class="glow-card rounded-2xl p-4 flex flex-col justify-between">
-                  <div>
+                <button type="button" onclick="agregarExtraYCotizar('${ex.id}')"
+                        class="glow-card rounded-2xl p-4 flex flex-col justify-between text-left group cursor-pointer active:scale-[0.98]">
+                  <div class="w-full">
                     <div class="flex items-start justify-between gap-2">
-                      <h4 class="font-semibold text-white text-sm">${ex.titulo}</h4>
+                      <h4 class="font-semibold text-white text-sm group-hover:text-amber-300 transition">${ex.titulo}</h4>
                       <span class="text-amber-300 font-bold text-sm shrink-0">$${Number(ex.precio).toLocaleString()}</span>
                     </div>
                     <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">${ex.subtitulo}</p>
                   </div>
-                  <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] text-zinc-400">
-                    <span>${ex.sesiones}</span>
-                    <span class="uppercase text-amber-400/80 font-semibold">${ex.unidad}</span>
+                  <div class="w-full mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px]">
+                    <span class="text-zinc-400">${ex.sesiones} • ${ex.unidad}</span>
+                    <span class="text-amber-400 font-bold group-hover:translate-x-0.5 transition">+ Agregar →</span>
                   </div>
-                </div>
+                </button>
               `).join('')}
             </div>
           </div>

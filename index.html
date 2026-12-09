@@ -83,7 +83,6 @@
       box-shadow: 0 0 28px -6px rgba(229, 185, 99, 0.22);
     }
 
-    /* Scrollbar discreto */
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #09090d; }
     ::-webkit-scrollbar-thumb { background: #272736; border-radius: 4px; }
@@ -117,7 +116,7 @@
 
       <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-300">
         <a href="#servicios" class="hover:text-amber-300 transition">Paquetes y Tarifas</a>
-        <a href="#galeria" class="hover:text-amber-300 transition">Resultados Reales</a>
+        <a href="#galeria" class="hover:text-amber-300 transition">Evidencia en Pista</a>
         <a href="#cotizador" class="hover:text-amber-300 transition">Cotizador</a>
       </nav>
 
@@ -126,7 +125,7 @@
                 class="px-4 py-2 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-zinc-950 font-semibold text-xs sm:text-sm hover:brightness-110 transition shadow-lg shadow-amber-500/20">
           Cotizar Evento
         </button>
-        <button onclick="abrirAdmin()" title="Panel Administrador"
+        <button onclick="abrirAdmin()" title="Acceso Administrador"
                 class="p-2 rounded-full border border-white/10 bg-white/5 text-zinc-400 hover:text-amber-300 hover:border-amber-400/40 transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
@@ -138,7 +137,6 @@
 
   <!-- ==================== HERO SECTION ==================== -->
   <section id="inicio" class="relative pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 overflow-hidden">
-    <!-- Luz ambiental de fondo -->
     <div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[540px] h-[340px] bg-amber-500/10 rounded-full blur-[120px]"></div>
 
     <div class="max-w-5xl mx-auto text-center relative z-10">
@@ -179,7 +177,7 @@
         </a>
       </div>
 
-      <!-- BARRA DE BENEFICIOS (ARREGLADA PARA CELULAR SIN ENCIMARSE) -->
+      <!-- BARRA DE BENEFICIOS RESPONSIVA -->
       <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-4xl mx-auto text-left">
         <div class="glow-card rounded-2xl p-4 flex items-center gap-3.5">
           <div class="h-10 w-10 shrink-0 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300 font-bold text-sm">
@@ -266,7 +264,7 @@
     </div>
   </section>
 
-  <!-- ==================== GALERÍA REAL DE RESULTADOS ==================== -->
+  <!-- ==================== GALERÍA REAL DE FOTOS Y VIDEOS ==================== -->
   <section id="galeria" class="py-14 px-4 border-t border-white/10">
     <div class="max-w-6xl mx-auto">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -276,7 +274,7 @@
             Lo que logran nuestros alumnos
           </h2>
           <p class="text-zinc-400 text-sm mt-1">
-            Presentaciones reales, ensayos y efectos en escena montados por nuestro equipo.
+            Fotografías, coreografías y shows reales en escena montados por nuestro equipo.
           </p>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -284,12 +282,17 @@
           <button onclick="filtrarGaleria('XV Años')" class="gal-filter px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-zinc-300 border border-white/10">XV Años</button>
           <button onclick="filtrarGaleria('Bodas')" class="gal-filter px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-zinc-300 border border-white/10">Bodas</button>
           <button onclick="filtrarGaleria('Escuelas')" class="gal-filter px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-zinc-300 border border-white/10">Escuelas</button>
+          <button onclick="filtrarGaleria('Videos')" id="btn-filtro-videos" class="hidden gal-filter px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-zinc-300 border border-white/10">Videos</button>
         </div>
       </div>
 
-      <div id="grid-galeria" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Se llena dinámicamente desde Supabase o ejemplos iniciales -->
+      <!-- Contenedor de Videos de YouTube (solo se muestra cuando hay videos agregados) -->
+      <div id="bloque-videos-youtube" class="hidden mb-8">
+        <div id="grid-videos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
+
+      <!-- Contenedor de Fotografías -->
+      <div id="grid-galeria" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </div>
   </section>
 
@@ -309,7 +312,6 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <!-- Panel izquierdo: Configuración -->
         <div class="lg:col-span-7 glow-card rounded-3xl p-5 sm:p-7 space-y-6">
-          <!-- Tipo de evento en cotizador -->
           <div>
             <label class="block text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-2">1. Tipo de Evento</label>
             <div class="grid grid-cols-3 gap-2">
@@ -328,10 +330,8 @@
             </div>
           </div>
 
-          <!-- Opciones dinámicas según tipo -->
           <div id="cotizador-opciones" class="space-y-5"></div>
 
-          <!-- Datos del cliente para WhatsApp -->
           <div class="pt-4 border-t border-white/10 space-y-3">
             <label class="block text-xs uppercase tracking-wider text-zinc-400 font-semibold">Datos de tu Evento</label>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -362,9 +362,7 @@
             </span>
           </div>
 
-          <ul id="resumen-lista" class="my-5 space-y-2.5 text-sm text-zinc-300 max-h-64 overflow-y-auto pr-1">
-            <!-- Desglose en vivo -->
-          </ul>
+          <ul id="resumen-lista" class="my-5 space-y-2.5 text-sm text-zinc-300 max-h-64 overflow-y-auto pr-1"></ul>
 
           <div class="border-t border-white/10 pt-4">
             <div class="flex items-baseline justify-between">
@@ -408,48 +406,51 @@
         <button onclick="cerrarAdmin()" class="p-2 rounded-xl bg-white/5 text-zinc-400 hover:text-white">✕</button>
       </div>
 
-      <!-- Login PIN -->
+      <!-- Login PIN (Sin pistas visibles) -->
       <div id="admin-login-box" class="py-8 max-w-sm mx-auto text-center space-y-4">
-        <p class="text-sm text-zinc-300">Ingresa el PIN de administrador para editar precios, sesiones y galería.</p>
-        <input type="password" id="admin-pin-input" placeholder="PIN (por defecto: 2026)"
+        <p class="text-sm text-zinc-300">Acceso restringido. Ingresa tu clave de seguridad para administrar el sitio.</p>
+        <input type="password" id="admin-pin-input" placeholder="Clave de acceso"
+               onkeydown="if(event.key==='Enter') verificarPin()"
                class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-center text-white tracking-widest focus:outline-none focus:border-amber-400" />
-        <button onclick="verificarPin()" class="w-full py-3 rounded-xl bg-amber-400 text-zinc-950 font-bold text-sm">
-          Entrar al Panel
+        <button onclick="verificarPin()" class="w-full py-3 rounded-xl bg-amber-400 text-zinc-950 font-bold text-sm hover:brightness-110 transition">
+          Ingresar
         </button>
         <p id="admin-status-db" class="text-[11px] text-zinc-500"></p>
       </div>
 
       <!-- Contenido del Administrador -->
       <div id="admin-panel-content" class="hidden space-y-6 mt-5">
-        <!-- Navegación Admin -->
         <div class="flex flex-wrap gap-2 border-b border-white/10 pb-4">
           <button onclick="adminTab('precios')" id="adm-btn-precios" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-400 text-zinc-950">
             1. Precios y Sesiones
           </button>
           <button onclick="adminTab('galeria')" id="adm-btn-galeria" class="px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-zinc-300">
-            2. Subir Fotos Reales
+            2. Fotos y Videos YouTube
           </button>
           <button onclick="adminTab('ajustes')" id="adm-btn-ajustes" class="px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-zinc-300">
-            3. WhatsApp y PIN
+            3. Cambiar PIN y WhatsApp
           </button>
         </div>
 
         <!-- TAB 1: PRECIOS Y SESIONES -->
         <div id="adm-sec-precios" class="space-y-4">
-          <div class="flex items-center justify-between">
-            <p class="text-xs text-zinc-400">Modifica cualquier tarifa, título o cantidad de sesiones incluidas por contrato y presiona Guardar.</p>
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs text-zinc-400">Edita cualquier tarifa, descripción o número de sesiones por contrato y presiona Guardar.</p>
             <button onclick="guardarTodosServicios()" id="btn-guardar-servicios"
-                    class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs shadow-lg">
+                    class="shrink-0 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs shadow-lg">
               Guardar Cambios
             </button>
           </div>
           <div id="admin-lista-servicios" class="space-y-3 max-h-[55vh] overflow-y-auto pr-1"></div>
         </div>
 
-        <!-- TAB 2: SUBIR FOTOS A GALERÍA -->
+        <!-- TAB 2: FOTOS Y VIDEOS YOUTUBE -->
         <div id="adm-sec-galeria" class="hidden space-y-5">
+          <!-- Subir Fotografía -->
           <div class="rounded-2xl bg-black/40 border border-white/10 p-4 space-y-3">
-            <h4 class="text-sm font-bold text-white">Agregar nueva fotografía de evidencia</h4>
+            <h4 class="text-sm font-bold text-white flex items-center gap-2">
+              <span class="text-amber-400">📷</span> Subir nueva fotografía de evidencia
+            </h4>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <input type="text" id="gal-nuevo-titulo" placeholder="Título (Ej. Vals XV Años Salón Ghal)"
                      class="px-3.5 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white" />
@@ -462,16 +463,48 @@
                      class="text-xs text-zinc-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-amber-400 file:text-zinc-950 file:font-semibold" />
             </div>
             <button onclick="subirFotoGaleria()" id="btn-subir-foto"
-                    class="px-5 py-2.5 rounded-xl bg-amber-400 text-zinc-950 font-bold text-xs">
-              Subir Imagen a la Galería
+                    class="px-5 py-2.5 rounded-xl bg-amber-400 text-zinc-950 font-bold text-xs hover:brightness-110">
+              Subir Fotografía
             </button>
           </div>
 
-          <div id="admin-lista-galeria" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+          <!-- Agregar Video de YouTube (Ligero) -->
+          <div class="rounded-2xl bg-black/40 border border-purple-500/25 p-4 space-y-3">
+            <h4 class="text-sm font-bold text-white flex items-center gap-2">
+              <span class="text-red-400">▶</span> Agregar Video de YouTube (No pesa en la web)
+            </h4>
+            <p class="text-[11px] text-zinc-400">Pega el enlace público de YouTube (normal, Short o youtu.be). Mientras no agregues ninguno, no se mostrará espacio vacío.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input type="text" id="yt-nuevo-titulo" placeholder="Título del video (Ej. Baile Sorpresa XV)"
+                     class="px-3.5 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white" />
+              <select id="yt-nueva-cat" class="px-3.5 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white">
+                <option value="XV Años">XV Años</option>
+                <option value="Bodas">Bodas</option>
+                <option value="Escuelas">Escuelas</option>
+              </select>
+              <input type="url" id="yt-nuevo-url" placeholder="https://www.youtube.com/watch?v=..."
+                     class="px-3.5 py-2 rounded-xl bg-black/60 border border-white/15 text-xs text-white" />
+            </div>
+            <button onclick="agregarVideoYoutube()" id="btn-agregar-yt"
+                    class="px-5 py-2.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-bold text-xs">
+              Publicar Video de YouTube
+            </button>
+          </div>
+
+          <!-- Lista actual de fotos y videos -->
+          <div>
+            <h4 class="text-xs uppercase tracking-wider text-zinc-400 font-semibold mb-3">Contenido publicado actualmente</h4>
+            <div id="admin-lista-galeria" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+          </div>
         </div>
 
-        <!-- TAB 3: AJUSTES GENERALES -->
+        <!-- TAB 3: CAMBIAR PIN Y WHATSAPP -->
         <div id="adm-sec-ajustes" class="hidden space-y-4 max-w-md">
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Nuevo PIN / Contraseña de Administrador</label>
+            <input type="text" id="cfg-pin" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-amber-400/40 text-sm text-amber-300 font-bold tracking-widest" />
+            <p class="text-[11px] text-zinc-500 mt-1">Guárdalo en un lugar seguro; se actualizará en la nube al instante.</p>
+          </div>
           <div>
             <label class="block text-xs text-zinc-400 mb-1">Número de WhatsApp (con código país 52)</label>
             <input type="text" id="cfg-whatsapp" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white" />
@@ -480,12 +513,8 @@
             <label class="block text-xs text-zinc-400 mb-1">Nota sobre estudio / ensayos</label>
             <textarea id="cfg-nota" rows="2" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white"></textarea>
           </div>
-          <div>
-            <label class="block text-xs text-zinc-400 mb-1">Nuevo PIN de Administrador</label>
-            <input type="text" id="cfg-pin" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-sm text-white" />
-          </div>
           <button onclick="guardarConfigGeneral()" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-zinc-950 font-bold text-xs">
-            Actualizar Configuración
+            Guardar Ajustes
           </button>
         </div>
       </div>
@@ -495,18 +524,15 @@
   <!-- ==================== LÓGICA JAVASCRIPT + SUPABASE ==================== -->
   <script>
     // 1. CONFIGURACIÓN SUPABASE
-    // Pega aquí tu Project URL de Supabase (Project Settings -> Data API -> Project URL)
-    const SUPABASE_URL = 'https://TU-PROYECTO.supabase.co';
+    const SUPABASE_URL = 'https://kqgtyzsxwrkomdtuktkk.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_on1rkqvAIhSQonTODdk5fA_qTpEo_8H';
 
-    const supabaseClient = (SUPABASE_URL.includes('TU-PROYECTO'))
-      ? null
-      : window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // 2. ESTADO INICIAL (Respaldo inmediato mientras conecta o si no hay internet)
+    // 2. CONFIGURACIÓN Y DATOS INICIALES
     let configApp = {
       whatsapp: '522281456997',
-      admin_pin: '2026',
+      admin_pin: '7492',
       estudio_nota: 'Ensayos a domicilio o en salón sin costo extra. Renta de estudio climatizado disponible según cantidad de ensayos.'
     };
 
@@ -536,17 +562,56 @@
       { id: 'esc_41_60', categoria: 'escolar', titulo: 'Grupo de 41 a 60 Integrantes', subtitulo: 'Tarifa por hora de ensayo + Remix musical incluido', precio: 300, unidad: 'Por hora', sesiones: 'Sesiones según calendario', destacado: false, orden: 35 }
     ];
 
+    // Galería inicial con fotografías profesionales de muestra (reemplazables desde el Admin)
     let galeriaItems = [
-      { id: 'demo1', titulo: 'Vals Principal & Chisperos en Pista', categoria: 'XV Años', imagen_url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80' },
-      { id: 'demo2', titulo: 'Primer Baile de Novios', categoria: 'Bodas', imagen_url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80' },
-      { id: 'demo3', titulo: 'Coreografía Grupal Interescolar', categoria: 'Escuelas', imagen_url: 'https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=900&q=80' }
+      {
+        id: 'demo1',
+        tipo: 'imagen',
+        titulo: 'Vals Principal & Chisperos en Pista',
+        categoria: 'XV Años',
+        imagen_url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80'
+      },
+      {
+        id: 'demo2',
+        tipo: 'imagen',
+        titulo: 'Baile Sorpresa con Chambelanes',
+        categoria: 'XV Años',
+        imagen_url: 'https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=1000&q=80'
+      },
+      {
+        id: 'demo3',
+        tipo: 'imagen',
+        titulo: 'Primer Baile Romántico de Novios',
+        categoria: 'Bodas',
+        imagen_url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=80'
+      },
+      {
+        id: 'demo4',
+        tipo: 'imagen',
+        titulo: 'Coreografía Novios y Cortejo',
+        categoria: 'Bodas',
+        imagen_url: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=80'
+      },
+      {
+        id: 'demo5',
+        tipo: 'imagen',
+        titulo: 'Coreografía Grupal Interescolar',
+        categoria: 'Escuelas',
+        imagen_url: 'https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=1000&q=80'
+      },
+      {
+        id: 'demo6',
+        tipo: 'imagen',
+        titulo: 'Montaje Urbano y Escenario',
+        categoria: 'Escuelas',
+        imagen_url: 'https://images.unsplash.com/photo-1535525153412-5a42439a210d?auto=format&fit=crop&w=1000&q=80'
+      }
     ];
 
     let tabActual = 'xv';
     let filtroGalActual = 'Todas';
     let cotTipoActual = 'xv';
 
-    // Estado del cotizador
     let cotState = {
       xvCoreos: 1,
       xvBailarines: 0,
@@ -555,6 +620,14 @@
       escolarId: 'esc_6_12',
       escolarHoras: 10
     };
+
+    // Extraer ID limpio de cualquier URL de YouTube
+    function extraerYoutubeId(url) {
+      if (!url) return null;
+      const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+      const match = url.match(regExp);
+      return match ? match[1] : null;
+    }
 
     // 3. SINCRONIZACIÓN CON SUPABASE
     async function cargarDesdeSupabase() {
@@ -567,7 +640,12 @@
         ]);
         if (cfg) configApp = cfg;
         if (srvs && srvs.length > 0) servicios = srvs;
-        if (gals && gals.length > 0) galeriaItems = gals;
+        if (gals && gals.length > 0) {
+          galeriaItems = gals.map(item => ({
+            ...item,
+            tipo: item.tipo || (item.youtube_id ? 'youtube' : 'imagen')
+          }));
+        }
       } catch (e) {
         console.warn('Usando datos locales de respaldo:', e);
       }
@@ -581,7 +659,7 @@
       renderCotizadorOpciones();
     }
 
-    // 4. SALTO DIRECTO AL COTIZADOR (SIN BARRIDO DE SCROLL FEO)
+    // 4. SALTO DIRECTO AL COTIZADOR
     function irACotizador(tipo, servicioId = null) {
       if (tipo) setCotizadorTipo(tipo);
       if (servicioId) {
@@ -674,28 +752,81 @@
       `;
     }
 
-    // 6. GALERÍA REAL
+    // 6. GALERÍA REAL (FOTOS + VIDEOS YOUTUBE LIGEROS)
     function filtrarGaleria(cat) {
       filtroGalActual = cat;
       document.querySelectorAll('.gal-filter').forEach(b => {
         b.className = b.textContent.trim() === cat
           ? 'gal-filter px-3.5 py-1.5 rounded-full text-xs font-medium bg-amber-400 text-zinc-950'
           : 'gal-filter px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/5 text-zinc-300 border border-white/10';
+        if (b.id === 'btn-filtro-videos' && !galeriaItems.some(i => i.tipo === 'youtube')) {
+          b.classList.add('hidden');
+        }
       });
       renderGaleria();
     }
 
     function renderGaleria() {
-      const filtrados = filtroGalActual === 'Todas'
-        ? galeriaItems
-        : galeriaItems.filter(g => g.categoria === filtroGalActual);
+      const todosVideos = galeriaItems.filter(g => g.tipo === 'youtube' && g.youtube_id);
+      const todasFotos = galeriaItems.filter(g => g.tipo !== 'youtube');
 
-      const grid = document.getElementById('grid-galeria');
-      if (filtrados.length === 0) {
-        grid.innerHTML = `<p class="text-zinc-400 text-sm col-span-full text-center py-8">Aún no hay fotos en esta categoría.</p>`;
+      // Mostrar botón de filtro "Videos" únicamente si existen videos cargados
+      const btnVideos = document.getElementById('btn-filtro-videos');
+      if (btnVideos) {
+        btnVideos.classList.toggle('hidden', todosVideos.length === 0);
+      }
+
+      // Filtrar videos
+      const videosFiltrados = filtroGalActual === 'Todas' || filtroGalActual === 'Videos'
+        ? todosVideos
+        : todosVideos.filter(v => v.categoria === filtroGalActual);
+
+      const bloqueVideos = document.getElementById('bloque-videos-youtube');
+      const gridVideos = document.getElementById('grid-videos');
+
+      if (videosFiltrados.length > 0) {
+        bloqueVideos.classList.remove('hidden');
+        gridVideos.innerHTML = videosFiltrados.map(v => `
+          <div class="glow-card rounded-2xl overflow-hidden">
+            <div class="aspect-video bg-black">
+              <iframe class="w-full h-full"
+                      src="https://www.youtube-nocookie.com/embed/${v.youtube_id}?rel=0"
+                      title="${v.titulo}"
+                      loading="lazy"
+                      frameborder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowfullscreen></iframe>
+            </div>
+            <div class="p-4 flex items-center justify-between gap-2">
+              <h4 class="text-sm font-semibold text-white truncate">${v.titulo}</h4>
+              <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-red-500/15 text-red-300 border border-red-500/30">
+                ▶ ${v.categoria}
+              </span>
+            </div>
+          </div>
+        `).join('');
+      } else {
+        bloqueVideos.classList.add('hidden');
+        gridVideos.innerHTML = '';
+      }
+
+      // Filtrar fotografías
+      const gridFotos = document.getElementById('grid-galeria');
+      if (filtroGalActual === 'Videos') {
+        gridFotos.innerHTML = '';
         return;
       }
-      grid.innerHTML = filtrados.map(g => `
+
+      const fotosFiltradas = filtroGalActual === 'Todas'
+        ? todasFotos
+        : todasFotos.filter(g => g.categoria === filtroGalActual);
+
+      if (fotosFiltradas.length === 0 && videosFiltrados.length === 0) {
+        gridFotos.innerHTML = `<p class="text-zinc-400 text-sm col-span-full text-center py-8">Aún no hay contenido en esta categoría.</p>`;
+        return;
+      }
+
+      gridFotos.innerHTML = fotosFiltradas.map(g => `
         <div class="glow-card rounded-2xl overflow-hidden group">
           <div class="aspect-[4/3] overflow-hidden bg-zinc-900">
             <img src="${g.imagen_url}" alt="${g.titulo}" loading="lazy"
@@ -927,8 +1058,8 @@
     function abrirAdmin() {
       document.getElementById('modal-admin').classList.remove('hidden');
       document.getElementById('admin-status-db').textContent = supabaseClient
-        ? '● Conectado en vivo a Supabase (tablas pds_*)'
-        : '● Modo local (pega tu SUPABASE_URL en el código para guardar en la nube)';
+        ? '● Conectado en vivo a Supabase (pds_*)'
+        : '● Modo local';
     }
 
     function cerrarAdmin() {
@@ -946,7 +1077,7 @@
         document.getElementById('cfg-nota').value = configApp.estudio_nota;
         document.getElementById('cfg-pin').value = configApp.admin_pin;
       } else {
-        alert('PIN incorrecto.');
+        alert('Clave de acceso incorrecta.');
       }
     }
 
@@ -1011,20 +1142,29 @@
 
     function renderAdminGaleria() {
       const cont = document.getElementById('admin-lista-galeria');
-      cont.innerHTML = galeriaItems.map(g => `
-        <div class="rounded-xl bg-black/50 border border-white/10 overflow-hidden">
-          <img src="${g.imagen_url}" class="w-full h-28 object-cover" />
-          <div class="p-2.5 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <p class="text-xs text-white font-semibold truncate">${g.titulo}</p>
-              <span class="text-[10px] text-amber-400">${g.categoria}</span>
+      cont.innerHTML = galeriaItems.map(g => {
+        const esVideo = g.tipo === 'youtube';
+        const thumb = esVideo
+          ? `https://img.youtube.com/vi/${g.youtube_id}/hqdefault.jpg`
+          : g.imagen_url;
+        return `
+          <div class="rounded-xl bg-black/50 border border-white/10 overflow-hidden">
+            <div class="relative">
+              <img src="${thumb}" class="w-full h-28 object-cover" />
+              ${esVideo ? '<span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded bg-red-600 text-white text-[10px] font-bold">▶ YouTube</span>' : ''}
             </div>
-            <button onclick="eliminarFotoGaleria('${g.id}')" class="px-2 py-1 rounded bg-red-500/20 text-red-300 text-[10px] hover:bg-red-500 hover:text-white">
-              Borrar
-            </button>
+            <div class="p-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-xs text-white font-semibold truncate">${g.titulo}</p>
+                <span class="text-[10px] text-amber-400">${g.categoria}</span>
+              </div>
+              <button onclick="eliminarFotoGaleria('${g.id}')" class="px-2 py-1 rounded bg-red-500/20 text-red-300 text-[10px] hover:bg-red-500 hover:text-white">
+                Borrar
+              </button>
+            </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     async function subirFotoGaleria() {
@@ -1033,10 +1173,6 @@
       const archivo = document.getElementById('gal-nuevo-archivo').files[0];
       if (!titulo || !archivo) {
         alert('Escribe un título y selecciona una imagen.');
-        return;
-      }
-      if (!supabaseClient) {
-        alert('Primero conecta tu SUPABASE_URL en el HTML para subir archivos a la nube.');
         return;
       }
 
@@ -1049,14 +1185,14 @@
       const { error: upErr } = await supabaseClient.storage.from('pds_galeria').upload(fileName, archivo);
       if (upErr) {
         alert('Error al subir imagen: ' + upErr.message);
-        btn.textContent = 'Subir Imagen a la Galería';
+        btn.textContent = 'Subir Fotografía';
         return;
       }
 
       const { data: pub } = supabaseClient.storage.from('pds_galeria').getPublicUrl(fileName);
       const { data: inserted, error: insErr } = await supabaseClient
         .from('pds_galeria')
-        .insert([{ titulo, categoria, imagen_url: pub.publicUrl }])
+        .insert([{ titulo, categoria, imagen_url: pub.publicUrl, tipo: 'imagen' }])
         .select();
 
       if (insErr) {
@@ -1068,12 +1204,44 @@
         document.getElementById('gal-nuevo-titulo').value = '';
         document.getElementById('gal-nuevo-archivo').value = '';
       }
-      btn.textContent = 'Subir Imagen a la Galería';
+      btn.textContent = 'Subir Fotografía';
+    }
+
+    async function agregarVideoYoutube() {
+      const titulo = document.getElementById('yt-nuevo-titulo').value.trim();
+      const categoria = document.getElementById('yt-nueva-cat').value;
+      const url = document.getElementById('yt-nuevo-url').value.trim();
+      const ytId = extraerYoutubeId(url);
+
+      if (!titulo || !ytId) {
+        alert('Escribe un título y pega un enlace válido de YouTube.');
+        return;
+      }
+
+      const btn = document.getElementById('btn-agregar-yt');
+      btn.textContent = 'Publicando video...';
+
+      const thumbUrl = `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
+      const { data: inserted, error } = await supabaseClient
+        .from('pds_galeria')
+        .insert([{ titulo, categoria, imagen_url: thumbUrl, tipo: 'youtube', youtube_id: ytId }])
+        .select();
+
+      if (error) {
+        alert('Error al guardar video en Supabase: ' + error.message);
+      } else if (inserted) {
+        galeriaItems.unshift(inserted[0]);
+        renderGaleria();
+        renderAdminGaleria();
+        document.getElementById('yt-nuevo-titulo').value = '';
+        document.getElementById('yt-nuevo-url').value = '';
+      }
+      btn.textContent = 'Publicar Video de YouTube';
     }
 
     async function eliminarFotoGaleria(id) {
-      if (!confirm('¿Eliminar esta imagen de la galería?')) return;
-      if (supabaseClient) {
+      if (!confirm('¿Eliminar este elemento de la galería?')) return;
+      if (supabaseClient && !id.startsWith('demo')) {
         await supabaseClient.from('pds_galeria').delete().eq('id', id);
       }
       galeriaItems = galeriaItems.filter(g => g.id !== id);
@@ -1082,15 +1250,24 @@
     }
 
     async function guardarConfigGeneral() {
+      const nuevoPin = document.getElementById('cfg-pin').value.trim();
+      if (nuevoPin.length < 4) {
+        alert('El PIN debe tener al menos 4 caracteres.');
+        return;
+      }
       configApp.whatsapp = document.getElementById('cfg-whatsapp').value.trim();
       configApp.estudio_nota = document.getElementById('cfg-nota').value.trim();
-      configApp.admin_pin = document.getElementById('cfg-pin').value.trim() || '2026';
+      configApp.admin_pin = nuevoPin;
 
       if (supabaseClient) {
-        await supabaseClient.from('pds_config').upsert([{ id: 1, ...configApp }]);
+        const { error } = await supabaseClient.from('pds_config').upsert([{ id: 1, ...configApp }]);
+        if (error) {
+          alert('Error al actualizar configuración: ' + error.message);
+          return;
+        }
       }
       renderTodo();
-      alert('Configuración actualizada correctamente.');
+      alert('Configuración y PIN actualizados correctamente.');
     }
 
     // Inicializar al cargar
